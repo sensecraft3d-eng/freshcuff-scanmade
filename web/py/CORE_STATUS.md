@@ -37,7 +37,9 @@ sub-folders (`analysis_NN/`, `build_NN/`) and overwrite only `preview.glb`, `ana
 `analysis.json`, `build.json`, `fc_state.json`.
 A new preparation or analysis first withdraws the earlier records: `build.json` and `analysis.json` are moved next to
 the files they list (`build_NN/build.json`, `analysis_NN/analysis.json`; else `build.withdrawn_N.json`) and a short
-record `{"status": "withdrawn", "previous": ...}` takes their place until the new result is written. A folder written
+record `{"status": "withdrawn", "previous": ...}` takes their place until the new result is written. The archived record no
+longer names the 3D views in the folder root (`analysis.glb`, `result.glb`): later runs overwrite them. This happens
+even when `fc_state.json` is missing. A folder written
 by another version (no file hashes in `fc_state.json`, or files that do not match them) is prepared again from the scan.
 
 ### prepare(scan_path, work_dir, opts) → dict

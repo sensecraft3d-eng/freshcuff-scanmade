@@ -337,8 +337,42 @@ def test_a_withdrawn_build_is_not_left_as_the_current_record(tmp_path, scene, re
     rec = json.loads((work / 'build.json').read_text(encoding='utf-8'))
     assert rec['status'] == 'withdrawn' and rec['files'] == {}
     kept = json.loads((work / rec['previous']).read_text(encoding='utf-8'))
-    assert kept == first and rec['previous'].startswith('build_')     # kept as history, next to its files
+    assert rec['previous'].startswith('build_')                      # kept as history, next to its files
+    assert kept['status'] == 'cuff_ready' and kept['files'] == first['files'] and kept['hashes'] == first['hashes']
+    assert kept['result_glb'] is None and 'views_note' in kept       # the root view belongs to later runs now
     for f in first['files'].values():
         assert (work / f).is_file()                                  # nothing deleted
     assert json.loads((work / 'analysis.json').read_text(encoding='utf-8'))['status'] == a['status']
+    A.release(work)
+
+
+def test_records_are_withdrawn_even_without_the_state_file(tmp_path, scene, repo):
+    work = tmp_path / 'w'
+    A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True))
+    A.analyze(str(work), {})
+    assert A.build(str(work), str(repo / 'web' / 'grade'), str(repo / 'web' / 'dados'))['status'] == 'cuff_ready'
+    (work / 'fc_state.json').rename(work / 'fc_state.json.moved_by_test')
+    A.release()
+    p = A.prepare(str(scene), str(work), dict(OPTS, width_mm=None))   # refused: no caliper width
+    assert p['status'] == 'refused'
+    rec = json.loads((work / 'build.json').read_text(encoding='utf-8'))
+    assert rec['status'] == 'withdrawn' and (work / rec['previous']).is_file()
+    assert json.loads((work / 'analysis.json').read_text(encoding='utf-8'))['status'] == 'withdrawn'
+    A.release(work)
+
+
+def test_partial_side_question_offers_only_readings_that_keep_the_back_of_the_hand(tmp_path, scene):
+    work = tmp_path / 'w'
+    p0 = A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True))
+    side = p0['landmarks']['side']
+    other = 'left' if side == 'right' else 'right'
+    p = A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True, side=other))
+    assert p['status'] == 'needs_input'
+    amb = [a for a in p['landmarks']['ambiguities'] if a['kind'] == 'side']
+    assert amb and len(amb[0]['candidates']) == 1
+    c = amb[0]['candidates'][0]['overrides']
+    assert c['side'] == side
+    assert 'only the hand side can change' in amb[0]['message']
+    p2 = A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True, **c))
+    assert p2['status'] == 'ok', [m['code'] for m in p2['messages']]
     A.release(work)

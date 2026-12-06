@@ -99,6 +99,14 @@ def _withdraw_record(work, name, sub=None):
             i += 1
         dest = Path(work) / ('%s.withdrawn_%d.json' % (p.stem, i))
     p.rename(dest)
+    if isinstance(old, dict):      # a view in the folder root (analysis.glb, result.glb) is overwritten by the next
+        views = [k for k, v in old.items()                # run: the archived record must not point to it any more
+                 if k.endswith('_glb') and isinstance(v, str) and len(Path(v).parts) == 1]
+        if views:
+            for k in views:
+                old[k] = None
+            old['views_note'] = 'the 3D views of this run were in the folder root and are not kept; later runs overwrite them'
+            dest.write_text(json.dumps(old, indent=1), encoding='utf8')
     p.write_text(json.dumps({'api': API_VERSION, 'status': 'withdrawn', 'files': {},
                              'previous': dest.relative_to(work).as_posix()}, indent=1), encoding='utf8')
 
@@ -175,6 +183,26 @@ def _reading(ses, ov, lang):
         rd = C.read_hand(ses['Vp'], ses['F'], ov, lang)
         ses['readings'][key] = rd
     return rd
+
+
+def _partial_candidates(rd, pt, lang):
+    """Partial scans: the back of the hand is known by construction (the table is below it) and cannot be flipped, so
+    a question offers only the readings that keep it (e.g. a declared side that disagrees with the thumb: the answer
+    is the side of the thumb, or --side auto).  The reading in memory is not changed."""
+    if not pt or not rd.amb:
+        return rd
+    import copy
+    fixed = pt.get('dorsum')
+    amb = []
+    for a in rd.amb:
+        a = dict(a, candidates=[c for c in a.get('candidates') or []
+                                if (c.get('overrides') or {}).get('dorsum') in (None, fixed)])
+        if a['kind'] == 'side':
+            a['message'] = a['message'] + ' ' + tr('partial_side_fixed', lang)
+        amb.append(a)
+    rd2 = copy.copy(rd)
+    rd2.amb = amb
+    return rd2
 
 
 def _quality(info, rd, near, n_boundary, nonmanifold, lang, band_edge=None, near_nm=0):
@@ -509,7 +537,8 @@ def prepare(scan_path, work_dir, opts=None, progress=None):
         st['prepared'] = False
         st['gen'] = int(st.get('gen', 0)) + 1       # ... and an analysis or a build still running on the earlier
         _save_state(work, st)                       # one finds, when it ends, that it was overtaken (see _current)
-        _withdraw_records(work, st_before)          # and the records on disk no longer say otherwise
+    _withdraw_records(work, st_before)              # and the records on disk no longer say otherwise (also in a folder
+                                                    # whose fc_state.json is missing: the records name their own files)
     gen0 = int((st or {}).get('gen', 1))
     scan_path = Path(scan_path)
     mb = scan_path.stat().st_size / 1e6
@@ -615,7 +644,7 @@ def prepare(scan_path, work_dir, opts=None, progress=None):
             ov = _ov_from(opts, st)
         except (ValueError, TypeError) as e:
             raise C.Refusal('override_invalid', detail=str(e)[:120])
-        rd = _reading(ses, ov, lang)
+        rd = _partial_candidates(_reading(ses, ov, lang), st.get('partial'), lang)
     except C.Refusal as e:
         msgs.error(e.code, **e.kw)
         if st.get('partial'):
@@ -719,7 +748,7 @@ def analyze(work_dir, overrides=None, progress=None):
         except (ValueError, TypeError) as e:                # a value that is not a number, out of range, not finite
             raise C.Refusal('override_invalid', detail=str(e)[:120])
         say(tr('prog_hand', lang))
-        rd = _reading(ses, ov, lang)
+        rd = _partial_candidates(_reading(ses, ov, lang), st.get('partial'), lang)
     except C.Refusal as e:
         msgs.error(e.code, **e.kw)
         _save_state(work, st)
