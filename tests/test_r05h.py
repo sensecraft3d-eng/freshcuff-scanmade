@@ -372,7 +372,14 @@ def test_partial_side_question_offers_only_readings_that_keep_the_back_of_the_ha
     assert amb and len(amb[0]['candidates']) == 1
     c = amb[0]['candidates'][0]['overrides']
     assert c['side'] == side
-    assert 'only the hand side can change' in amb[0]['message']
+    assert 'only the hand side can be wrong' in amb[0]['message'] and '--side %s' % side in amb[0]['message']
+    assert 'back/palm reading' not in amb[0]['message'] and 'preview' not in amb[0]['message']
     p2 = A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True, **c))
     assert p2['status'] == 'ok', [m['code'] for m in p2['messages']]
     A.release(work)
+
+
+def test_report_lists_the_rigid_minimum_once(built):
+    _, b, work = built
+    html = (Path(work) / b['files']['report_html']).read_text(encoding='utf-8')
+    assert html.count('<div>Rigid minimum</div>') == 1

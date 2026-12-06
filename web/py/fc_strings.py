@@ -47,7 +47,7 @@ STRINGS = {
     'cand_dorsum_flip': {'en': 'The back of the hand is the other side (this is a {side} hand)',
                          'pt': 'O dorso é o outro lado (mão {side})'},
     'cand_fingers': {'en': 'Fingers are at the {end} end', 'pt': 'Os dedos estão na ponta {end}'},
-    'partial_side_fixed': {'en': 'In partial mode the back of the hand is fixed (the hand lay on its palm), so only the hand side can change: use the side of the thumb, or --side auto.', 'pt': 'No modo parcial o dorso da mão é fixo (a mão estava apoiada na palma); só o lado da mão pode mudar: use o lado do polegar, ou --side auto.'},
+    'partial_amb_side': {'en': 'You selected a {declared} hand, but the thumb is on the side of a {found} hand. In partial mode the back of the hand is known (the hand lay on its palm), so only the hand side can be wrong: use --side {flag}, or --side auto.', 'pt': 'Você escolheu mão {declared}, mas o polegar fica do lado de uma mão {found}. No modo parcial o dorso é conhecido (a mão estava apoiada na palma), então só o lado da mão pode estar errado: use --side {flag}, ou --side auto.'},
     'cand_side_keep': {'en': 'It is a {side} hand (the back/palm reading must then be flipped)',
                        'pt': 'É mão {side} (então a leitura dorso/palma precisa ser invertida)'},
     'cand_side_other': {'en': 'It is actually a {side} hand (keep the back/palm reading)',

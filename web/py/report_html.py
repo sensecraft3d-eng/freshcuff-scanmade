@@ -235,7 +235,6 @@ def render(rep, lang='en'):
                               ed.get('stations'), ed.get('stations_without_hand'), _f(ed.get('max_overlap_mm')))))
         for k, v in rows_v + [
                      ('Rigid minimum', '%s mm (limit %s)' % (_f(sp.get('rigid_min'), 2, True), _f(lim.get('rigid_min_mm'), 1, True))),
-                     ('Rigid minimum', '%s mm (limit %s)' % (_f(sp.get('rigid_min'), 2, True), _f(lim.get('rigid_min_mm'), 1, True))),
                      ('Side clearance', '%s mm (minimum %s)' % (_f(sp.get('lateral_min')), _f(lim.get('lateral_min_mm')))),
                      ('Hand seats in the generated opening (free search)', (vf.get('free_pose') or {}).get('seats'))]:
             o.append('<div>%s</div><div>%s</div>' % (_e(k), _e(v)))

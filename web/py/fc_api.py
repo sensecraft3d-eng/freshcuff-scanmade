@@ -195,11 +195,13 @@ def _partial_candidates(rd, pt, lang):
     fixed = pt.get('dorsum')
     amb = []
     for a in rd.amb:
-        a = dict(a, candidates=[c for c in a.get('candidates') or []
-                                if (c.get('overrides') or {}).get('dorsum') in (None, fixed)])
-        if a['kind'] == 'side':
-            a['message'] = a['message'] + ' ' + tr('partial_side_fixed', lang)
-        amb.append(a)
+        kept = [c for c in a.get('candidates') or [] if (c.get('overrides') or {}).get('dorsum') in (None, fixed)]
+        if a['kind'] == 'side' and len(kept) == 1:
+            found = kept[0]['overrides'].get('side')
+            declared = next((c['overrides'].get('side') for c in a.get('candidates') or [] if c not in kept), None)
+            if found in ('left', 'right') and declared in ('left', 'right'):
+                a = dict(a, message=tr('partial_amb_side', lang, declared=tr(declared, lang), found=tr(found, lang), flag=found))
+        amb.append(dict(a, candidates=kept))
     rd2 = copy.copy(rd)
     rd2.amb = amb
     return rd2
