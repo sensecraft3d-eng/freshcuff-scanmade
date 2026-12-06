@@ -111,7 +111,7 @@ flowchart LR
     W --> F[Correct the generator<br/>if needed, publish results here]
 ```
 
-1. **Scan.** My hand has already been scanned by a professional scanning service with an EinScan Rigil, and **I am waiting to receive the files**. The planned captures are two scans of the scan pose, one with my standard size-4 cuff worn on the hand, and one of the cuff alone.
+1. **Scan.** My right hand was scanned at IPELab (UFG) with an EinScan Rigil on 18 November 2026, free of charge. The files arrived on 30 November as two separate meshes, back and palm, and the app could not read them as one closed scan (see the change log below). **A closed full scan of my own hand is still missing**, and steps 2 to 6 of this plan wait for one. The planned captures are two scans of the scan pose, one with my standard size-4 cuff worn on the hand, and one of the cuff alone.
 2. **Repeatability.** Run the app on both captures. Provisional criterion: the same width (±0.5 mm), and dorsal profiles that differ by no more than 0.5 mm.
 3. **Calibration against the cuff I wear.** The scan of the size-4 cuff on my hand shows the real gaps and the real side clearance of a cuff I know is comfortable. Those become the reference for the 0.5 mm side-clearance target and the 0.2 mm preload, which may change.
 4. **Coupon first.** Print a short ring with the custom cross-section, only a few millimetres long. It is cheap and fast to check the fit across the back of the hand.
@@ -141,5 +141,5 @@ Reports of refusals, wrong landmarks and confusing messages are just as useful a
 | Date | Version | Result |
 |---|---|---|
 | Before December 2026 | release candidate | CAD and software checks above. No wearer yet (before the scan board trials below). |
+| 30 November 2026 | my own lab scan | Two separate meshes, back and palm. The app refused them: first for size, then, as smaller copies, for open surfaces. No custom cuff from a full scan of my hand yet. |
 | December 2026 | partial scans and scan board | Five custom cuffs from one board scan of my right hand tried on that hand while the spring was tuned; the version I preferred sets the current spring settings. Not measured; no other hand. |
-| | | *(my own hand: pending scan files)* |
