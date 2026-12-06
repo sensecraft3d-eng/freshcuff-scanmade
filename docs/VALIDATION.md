@@ -1,6 +1,6 @@
 # Validation
 
-> **Status: experimental.** The geometry has been checked in CAD and in software. **No custom cuff from this app has been worn by anyone yet.** This page lists what has been checked, what has not, and how that gap will be closed.
+> **Status: experimental.** The geometry has been checked in CAD and in software. **Only custom cuffs from the scan board have been worn, and only on one hand, mine** (five versions from one scan while the spring was tuned; see [PARTIAL_SCANS.md](PARTIAL_SCANS.md#evidence-so-far)). No custom cuff from a full scan has been worn yet. This page lists what has been checked, what has not, and how that gap will be closed.
 
 - [What has been verified](#what-has-been-verified)
 - [What has not been verified](#what-has-not-been-verified)
@@ -141,4 +141,5 @@ Reports of refusals, wrong landmarks and confusing messages are just as useful a
 | Date | Version | Result |
 |---|---|---|
 | Not yet publicly released | release candidate | CAD and software checks above. No wearer yet. |
+| December 2026 | partial scans and scan board | Five custom cuffs from one board scan of my right hand tried on that hand while the spring was tuned; the version I preferred sets the current spring settings. Not measured; no other hand. |
 | | | *(my own hand: pending scan files)* |

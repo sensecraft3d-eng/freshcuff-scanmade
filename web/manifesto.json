@@ -19,10 +19,9 @@
   "py/nucleo_r08a.py": "fd4c7adfd530e74e4d3c70ee3f331659b819419ab91f2659a0a52f94fc91961f",
   "py/report_html.py": "53b0c379d40810c897f579fcada02ede7a7dac44a0b860d051b16ac82b2df779",
   "py/trocar_malha_3mf_v4b_custom.py": "3bb4f23d945c802b640e71ec8a9c847c9cd687a5f90b8d1f9cb9da986a2f3715",
+  "dados/FreshCuff_R08A_T4_LISA_P1S_R05b.3mf": "ec1ad61256fede0617a4b551082ead0bad4f03b6270981f93db68d60837eaebd",
   "dados/aberturas_grade_W80_84.json": "053bba5d2000d6c42ebff92bba6cf3df0564c6c8e76819b54dfb9181bbc6f1c7",
   "dados/contornos_base.json": "5445afa2a93bea59fe0ba8c42aa17dfdb7be5e817c0fa8db692942d60e015f95",
-  "dados/FreshCuff_R08A_T4_LISA_P1S_R05b.3mf": "ec1ad61256fede0617a4b551082ead0bad4f03b6270981f93db68d60837eaebd",
-  "grade/indice_grade_web.json": "b812e7eaf2e9fe5fd4d2e5d69f239c9d61f1afac36c9ffe9603cfb776d7d3025",
   "grade/W80.0_L.stl": "c0539b737e263dd61b9ea071e6d6a6e0222aedb82901692609038e18c1eaf8e8",
   "grade/W80.0_R.stl": "6eafece056fdb21335c1a662fc893d3107e67e898b90474db6402fd1fbd459bd",
   "grade/W80.5_L.stl": "d4cf56c5a145a8c0ee61dd2e8832a9a359e375926725e3ffa1b06f570d07c36a",
@@ -40,7 +39,8 @@
   "grade/W83.5_L.stl": "b9fbdfe59b849a0b9b94d3f88c4d1442c798de5e2ca7bff5f07fae4fa08bd7f0",
   "grade/W83.5_R.stl": "5802193cf26d6037af746299d74b0d0f882c2c6bd04eb34e774553be5d3db15a",
   "grade/W84.0_L.stl": "69dd51e7fa310a0787027cf2a8caa0ca3a06266514cd395fe80d928d4184c943",
-  "grade/W84.0_R.stl": "bc85cca40a2d4ac4693f760a2f1d1d225c4e5da6c21dc86431c2f5a1bfb5f22f"
+  "grade/W84.0_R.stl": "bc85cca40a2d4ac4693f760a2f1d1d225c4e5da6c21dc86431c2f5a1bfb5f22f",
+  "grade/indice_grade_web.json": "b812e7eaf2e9fe5fd4d2e5d69f239c9d61f1afac36c9ffe9603cfb776d7d3025"
  },
  "pagina": {
   "examples/Artec_Hand.ply": "66d3291d5285a05fbaa9137972cc80c38cb42f640cb96fd59377beea23465109"
@@ -60,10 +60,10 @@
   "pyodide/packaging-24.2-py3-none-any.whl": "fbf6a5ace596eb8e28fe0089ecfc0bca2eb3930563e9ca06acb98ea5302b99f7",
   "pyodide/pillow-10.2.0-cp312-cp312-pyodide_2024_0_wasm32.whl": "43eab147a9355385a99eeac18fb577d4af2fe4bd0bbd23d3ba3ddb92e72c2815",
   "pyodide/pyodide-lock.json": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
-  "pyodide/pyodide.asm.js": "77e2295abc41cae47f2fe25a67bc455ec0b402fa45aebfe84c54398e17bd673d",
+  "pyodide/pyodide.asm.js": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
   "pyodide/pyodide.asm.wasm": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
-  "pyodide/pyodide.js": "271bd16d83319c95cfd5c15bc218bc6ab9c64e58c4f8470a6672882bbd46a8a1",
-  "pyodide/pyodide.mjs": "4ad8c1c4f762379074cd85b04ff843cc77068bec930b013c05ce9b3b1e5bdd24",
+  "pyodide/pyodide.js": "b4cb23a53aba19c221659b9fb40a2f18281d685691dc06647fb0afd0681baf98",
+  "pyodide/pyodide.mjs": "04c052c815abb0bf2981fa38c2dfa58e3120ee5288c956df2b2a15e301782c5f",
   "pyodide/pyparsing-3.1.2-py3-none-any.whl": "9070866557845375d8180e9236021fdecb2b93be75a7c8de48841f1465133a60",
   "pyodide/python_dateutil-2.9.0.post0-py2.py3-none-any.whl": "02811ea3714f6697d639c07dc5ec63f5774dc7a688e4e1cbbe9beb2f33c3e6c9",
   "pyodide/python_stdlib.zip": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",

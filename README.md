@@ -16,7 +16,7 @@ FreshCuff ScanMade is the companion app. It reads a scan of your hand, checks it
 
 > [!WARNING]
 > **Experimental. Not yet validated on a real wearer.**
-> - So far the generated cuffs have been checked **in CAD only** (geometry against the scan). Nobody has worn a custom cuff from this app yet.
+> - Custom cuffs from a full scan have been checked **in CAD only** (geometry against the scan). Custom cuffs from a phone scan on the scan board ([partial scans](docs/PARTIAL_SCANS.md)) have been tried on one hand only, mine: five versions from one scan while the spring was tuned. Nobody else has worn a custom cuff from this app yet.
 > - My own hand (Pedro, SenseCraft) has already been scanned by a professional scanning service (EinScan Rigil). I am waiting to receive the files. When they arrive I will run the generator on my hand, print and wear the cuff, and correct the generator if needed. Progress is tracked in [docs/VALIDATION.md](docs/VALIDATION.md).
 > - **FreshCuff is not a medical device.** Always dry-fit first, stop if anything hurts or feels too tight, and check the skin after use. If you have fragile skin, poor sensation or circulation problems, ask a clinician (for example an occupational therapist) before using it.
 > - If you have a hand scan and try the app, **your feedback is very welcome**. See [Feedback](#feedback).
@@ -124,7 +124,7 @@ Full checklist, other Bambu Lab printers and checks before handing the cuff over
 | Generated cuff re-checked against the scan | Yes, automatically, on every cuff |
 | Browser gives the same result as desktop Python | Yes, on the sample scan |
 | Browser solid vs full CAD rebuild | Yes. On the sample scan, 99% of the surface is within 0.019 mm |
-| **Worn by a real person** | **Not yet.** See the [validation plan](docs/VALIDATION.md#validation-plan) |
+| **Worn by a real person** | Only custom cuffs from the scan board, on one hand (mine), five versions while the spring was tuned. Not measured, not tried on anyone else. See the [validation plan](docs/VALIDATION.md#validation-plan) |
 
 ## Licence
 

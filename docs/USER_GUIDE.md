@@ -46,8 +46,10 @@ It comes in **seven standard sizes**, with printable **sizing rings** to find yo
 flowchart TD
     A[Measure around the knuckles<br/>and print the sizing rings] --> B{Do you have a<br/>3D scan of the hand?}
     B -->|no| S[Print the standard size<br/>the rings suggest]
-    B -->|yes| C[Run FreshCuff ScanMade<br/>in your browser]
+    B -->|full scan| C[Run FreshCuff ScanMade<br/>in your browser]
+    B -->|back of the hand only,<br/>phone scan| P[Command line, partial mode<br/>see PARTIAL_SCANS]
     C --> D{Custom range?}
+    P --> D
     D -->|no| S
     D -->|yes| E[Custom cuff files<br/>+ fit report]
     S --> F[Maker prints and assembles<br/>see MAKER_GUIDE]

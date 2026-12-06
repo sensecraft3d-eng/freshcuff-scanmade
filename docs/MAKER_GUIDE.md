@@ -2,7 +2,7 @@
 
 *For the person who prints, assembles and checks a FreshCuff, especially a custom one from FreshCuff ScanMade, before handing it to a user.*
 
-> **Experimental.** Custom cuffs are checked in CAD and software only. Nobody has worn one yet. Treat every custom cuff as a prototype for a **supervised dry fit**. Read the [User guide](USER_GUIDE.md) safety section, and go through it with the user.
+> **Experimental.** Custom cuffs are checked in CAD and software. Only custom cuffs from the scan board have been worn, on one hand, by their designer (see [Partial scans](PARTIAL_SCANS.md)); nobody else has worn one yet. Treat every custom cuff as a prototype for a **supervised dry fit**. Read the [User guide](USER_GUIDE.md) safety section, and go through it with the user.
 
 ## What you need
 
