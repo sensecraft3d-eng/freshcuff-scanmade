@@ -172,6 +172,12 @@ Full checklist, other Bambu Lab printers and checks before handing the cuff over
 | Scan board | The printed plate the hand rests on during a phone scan. It gives the scale and the position of the hand |
 | Full scan / partial scan | A closed mesh of the whole hand / a phone scan of only the back of the hand |
 
+## How the code was written
+
+I designed FreshCuff and decided what this app should do and what it must refuse to do. Most of the code in this repository was written with AI coding assistants (Claude and GPT), working under my direction. Before each release, a second AI model reviewed the code, and the automated tests in this repository had to pass. The commit history shows this: commits written with an assistant carry a `Co-Authored-By` line.
+
+AI-written code can be wrong in ways that tests do not catch. What has been checked, what has been tried on a real hand and what has not is in [docs/VALIDATION.md](docs/VALIDATION.md). If you find a mistake, please [open a bug report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=bug.yml).
+
 ## Licence
 
 | Part | Licence | In short |
@@ -184,7 +190,7 @@ Printing a cuff for yourself or for someone you help, without charging, is fine.
 
 ## Credits
 
-- **Design and app:** Pedro, [SenseCraft](https://makerworld.com/en/models/3595433).
+- **Design and app:** Pedro, [SenseCraft](https://makerworld.com/en/models/3595433). Code written with AI coding assistants; see [How the code was written](#how-the-code-was-written).
 - **Sample scan:** "Hand" by Artec 3D, <https://www.artec3d.com/3d-models/hand>. The downloaded file states CC BY 3.0; Artec's page now lists CC BY 4.0. Details in [NOTICE.md](NOTICE.md).
 - **Anatomical data:** the CeTI-Age hand-scan dataset by Muschter et al., CC0 (<https://doi.org/10.6084/m9.figshare.23502060.v1>), used to shape the standard cuff's spring.
 - **Software:** Pyodide, NumPy, SciPy, Shapely/GEOS, trimesh, Matplotlib, NetworkX, three.js, OpenCascade/OCP and the Inter typeface. See [NOTICE.md](NOTICE.md).
