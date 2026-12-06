@@ -177,6 +177,20 @@ def test_cli(tmp_path):
     assert r.returncode == 3 and json.loads(r.stdout)['analyze']['status'] == 'refused'
 
 
+def test_cli_full_scan_standard_only_build_exits_0(tmp_path):
+    # a full scan that only gets a standard size is a finished result: --build releases nothing, exit code stays 0
+    m = trimesh.load(str(ARTEC), force='mesh')
+    m.apply_scale(1.1)
+    scan = tmp_path / 'artec_x1.1.ply'
+    m.export(str(scan))
+    r = subprocess.run([sys.executable, str(REPO / 'fc_cli.py'), str(scan), '--out', str(tmp_path / 'o'), '--side', 'left',
+                        '--tape-cm', '20.0', '--build', '--json'], capture_output=True, text=True)
+    out = json.loads(r.stdout)
+    assert out['analyze']['status'] == 'standard_only', out['analyze']['status']
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert 'build' not in out
+
+
 @pytest.mark.legacy
 @pytest.mark.skipif(not os.environ.get('FC_RUN_LEGACY'), reason='set FC_RUN_LEGACY=1 to run the original code (about 2 min)')
 def test_reference_file_matches_legacy_code(tmp_path, ref):

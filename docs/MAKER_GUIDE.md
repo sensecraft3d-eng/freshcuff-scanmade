@@ -58,7 +58,7 @@ Wet PETG strings and makes weak, rough layers. If your PETG has been open for a 
 ## 3. Post-processing
 
 1. Let the plate cool, then remove the part.
-2. **Spring slot:** the narrow slot (about 2.1 mm) behind the spring leaf must be completely clear. Remove any strings bridging it. The leaf must move freely.
+2. **Spring slot:** the narrow slot behind the spring leaf (about 2.1 mm; wider along the spring on a custom cuff from the scan board) must be completely clear. Remove any strings bridging it. The leaf must move freely.
 3. **Skin-contact edges:** lightly deburr the edges of the opening, especially at the ends of the band, where it meets the skin. Do not thin the spring leaf.
 4. Check the **engraving** under the latch-plate area: a custom cuff shows **R** or **L** and an arrow pointing to the fingers.
 5. Wash with mild soap and water and let it dry.

@@ -190,6 +190,8 @@ If the chosen placement uses more than 0.4 mm of the 0.5 mm skin allowance under
 
 ## 6. Personal dorsal profile
 
+This section describes a **full scan**. With a partial scan on the scan board, only the spring face moves (by up to 6 mm, fading out from 14 to 32 mm off the centre); the frame side of the slit stays as in the standard size, so the slit grows instead of keeping 2.1 mm. See [PARTIAL_SCANS.md](PARTIAL_SCANS.md#what-the-custom-cuff-is-in-this-mode).
+
 The standard spring face follows an average back of the hand. That shape came from 63 public hand scans in the CeTI-Age dataset. A custom cuff lowers the spring face to follow **your** back of the hand:
 
 1. In the chosen placement, the app measures the vertical **gap between the back of the hand and the spring face**. It does this every 0.5 mm across the central ±26 mm and keeps, at each point, the **smallest gap over the five sections** (the closest section).

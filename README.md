@@ -23,6 +23,8 @@ FreshCuff ScanMade is the companion app. It reads a scan of your hand, checks it
 
 ## What it does
 
+The steps below are for a **full scan** of the hand (the browser app, or the command line). A phone scan of only the back of the hand goes through the command line in partial mode, and some steps differ there: the width is the opening of the standard size you tried with the sizing rings, on the scan board only the spring moves (by up to 6 mm), and the cuff is checked against the hand rebuilt from the scan. See [docs/PARTIAL_SCANS.md](docs/PARTIAL_SCANS.md).
+
 1. **Reads your scan.** STL, OBJ, PLY or GLB (also a single-file glTF or a text-based USDZ), in any orientation. It works out the units (metres, centimetres or millimetres), whether it is a left or right hand, which side is the back of the hand, and where the knuckles and thumb are. You see the result in 3D and can correct it before going on.
 2. **Finds the band.** This is the 26 mm strip just behind the knuckles where the cuff sits. The app samples it at five cross-sections.
 3. **Compares all seven standard sizes.** Each size is seated rigidly on the band, and the app reports which ones fit. It recommends a size only if that size passed the check; if none did, it says so and suggests the printable sizing rings.

@@ -9,7 +9,8 @@ Examples
     python fc_cli.py hand.obj --out out/hand --mm-per-unit 25.4     # a scan saved in inches
 
 Exit code: 0 = finished (see the status), 2 = needs your input (ambiguous orientation), 3 = refused / stopped
-(also when --build was asked and no custom cuff was released).
+(also in partial mode when --build was asked and no custom cuff was released; a full scan that only gets a
+standard size finishes with 0, as before).
 """
 import argparse
 import json
@@ -165,7 +166,8 @@ def main(argv=None):
             if b['status'] != 'cuff_ready':
                 code = 3
         elif a.build:
-            code = 3                                    # a build was asked and nothing manufacturable was released
+            if a.partial:
+                code = 3                                # partial build asked and nothing manufacturable was released
             if not a.json:
                 print('\nBUILD skipped: no custom cuff released (status %s).' % an['status'])
     if a.json:
