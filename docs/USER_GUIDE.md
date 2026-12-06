@@ -2,7 +2,7 @@
 
 *For the person who will wear a FreshCuff, and for family members, carers and therapists who help them.*
 
-> **Experimental custom cuffs.** A custom cuff made with FreshCuff ScanMade has been checked in CAD only and has **not yet been tested on a real wearer**. So far, only the standard size-4 cuff has been worn: by me, during development. Please read [Safety](#safety) before the first fitting.
+> **Experimental custom cuffs.** Custom cuffs from a full scan have been checked in CAD only. Custom cuffs from a phone scan on the scan board (see [Partial scans](PARTIAL_SCANS.md)) have been tried on one hand only, mine: five versions from one scan while the spring was tuned. Nobody else has worn a custom cuff yet. Please read [Safety](#safety) before the first fitting.
 
 ## What FreshCuff is
 
@@ -56,6 +56,10 @@ flowchart TD
 ```
 
 ### Using the app (if you have a scan)
+
+The app in the browser reads a **full scan** of the hand. A phone scan of the back of the hand only (a partial
+scan, with the scan board or a ruler) goes through the command line instead: see [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
+It uses your caliper measurements and the size you tried with the sizing rings, not the tape.
 
 1. Open <https://sensecraft3d-eng.github.io/freshcuff-scanmade/> on a computer, or the offline launcher. Your scan **stays on your computer**.
 2. Choose your scan file and enter:

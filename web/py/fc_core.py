@@ -41,6 +41,18 @@ TOL_TAPE_CM = 0.6         # legacy --tol-fita-cm
 SETBACK = 6.0             # knuckles = finger separation - 6 mm (legacy --recuo-mm)
 PRELOAD = 0.2             # mm (legacy --precarga-mm)
 DORSAL_LIMIT = 3.0        # mm (legacy --limite-dorso-mm)
+# Spring-only custom cuff (R05, scan-board mode): only the spring takes the shape of the back of the hand; the frame
+# behind it and the outer shell stay as in the standard size, so the slit grows by what the spring came down.
+SPRING_ONLY_LIMIT = 6.0   # mm the spring face may come down. The scan of 04/12 asks for 9 on the little-finger side, but
+                          # test piece 2 (9 mm) pressed the edge of the hand (Pedro, 05/12); 6 keeps the fold shallow
+SPRING_ONLY_HALF = 34.0   # mm half width of the profile window (the legacy window is 26)
+SPRING_ONLY_CLEAR = 0.8   # mm left between the spring and the open hand (instead of the 0.2 mm preload): test piece 3
+                          # locked well behind the knuckles but was hard to put on with one hand (Pedro, 05/12); both
+                          # come from how far the knuckles lift the spring, so this is a small step (1 mm), not a large one
+SPRING_ONLY_TAPER = (14.0, 32.0)   # mm from the centre over which the lowering fades to zero, both sides. Near the side
+                                   # walls the spring is 3-6 times stiffer than in the middle and cannot give way: test piece 2
+                                   # (taper 28-34) pressed the edge of the hand there (Pedro, 05/12). It must end inside
+                                   # SPRING_ONLY_HALF, or the profile steps down at its edge
 LATERAL_MIN = 0.5         # mm (legacy --folga-lateral-mm)
 LATERAL_MAX = 6.0         # mm (legacy --folga-lateral-max-mm)
 HOLE_MARGIN = 10.0        # mm (legacy --margem-furo-mm)
@@ -608,7 +620,8 @@ class CustomStop(Exception):
         self.status, self.code, self.kw = status, code, kw
 
 
-def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=None, progress=None):
+def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=None, progress=None, fixed_W=None,
+                spring_only=False):
     """Legacy gerador_scan steps 3-6 (width in the grid W 80-84, dorsal profile, prediction, parameter files), same
     arithmetic, with the fast searches.  Writes parametros.json, dorso_<name>.json, mao_faixa_cad.npz,
     gerador_relatorio.json into out_dir.  Raises CustomStop when no custom cuff should be made."""
@@ -616,6 +629,11 @@ def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=No
     est, nos, ang, org = cad_sections(rd)
     left = rd.side == 'left'
     d_g, grade = G.carregar_grade(grid_json)
+    if fixed_W is not None:      # partial scan (fc_partial): the palm is not measured, so the scan does not choose the width
+        grade = {W: v for W, v in grade.items() if abs(W - float(fixed_W)) < 1e-6}
+        if not grade:
+            raise CustomStop('standard_only', 'custom_partial_width', W=float(fixed_W), grid=None)
+    need_lat = LATERAL_MIN if fixed_W is None else -TOL_SKIN
     half, travel = d_g['spring']['zone_half_width_mm'], d_g['spring']['travel_nominal_mm']
     rel = {'ferramenta': G.VERSAO + ' via ' + VERSION, 'nome': name, 'scan_sha256': scan_sha, 'avisos': []}
     res = {}
@@ -640,9 +658,9 @@ def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=No
                    'lateral_min': round(float(res[W].get('lateral_min_mm', float('nan'))), 3)} for W in sorted(res)]
     if not viable:
         raise CustomStop('standard_only', 'custom_none', grid=grid_table)
-    with_clear = [W for W in viable if res[W]['lateral_min_mm'] >= LATERAL_MIN]
+    with_clear = [W for W in viable if res[W]['lateral_min_mm'] >= need_lat]
     if not with_clear:
-        raise CustomStop('standard_only', 'custom_lateral', need=LATERAL_MIN, grid=grid_table,
+        raise CustomStop('standard_only', 'custom_lateral', need=need_lat, grid=grid_table,
                          best=max(res[w]['lateral_min_mm'] for w in viable))
     W = with_clear[0]
     r = res[W]
@@ -656,32 +674,46 @@ def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=No
     rel['escolha'] = {'W': W, 'dw': meta['dw'], 'dh': meta['dh'], 'pose_fit_para_auditoria': r.get('pose_fit'),
                       'criterio_pose': r.get('criterio_pose'), 'rigido_min_mm_bruto': float(r['rigido_min_mm']),
                       'lateral_min_mm_bruto': float(r['lateral_min_mm']),
-                      'motivo': f'menor W viável com folga lateral ≥ {LATERAL_MIN} mm',
+                      'motivo': (f'menor W viável com folga lateral ≥ {LATERAL_MIN} mm' if fixed_W is None else
+                                 'W = abertura do tamanho padrão que o usuário provou (anéis de medida); a folga lateral não é medida '
+                                 f'(palma reconstruída), só conferida em ≥ {need_lat} mm'),
                       'pose': {k: r[k] for k in ('giro_grau', 'dx_mm', 'dy_mm')}}
     if r['rigido_min_mm'] < -0.4:
         notes.append(('warn', 'custom_palm', {'mm': -r['rigido_min_mm']}))
-    if r['lateral_min_mm'] > LATERAL_MAX:
+    if fixed_W is None and r['lateral_min_mm'] > LATERAL_MAX:
         raise CustomStop('standard_only', 'custom_narrow', lat=r['lateral_min_mm'], W=W, mx=LATERAL_MAX, grid=grid_table)
 
     # ---- dorsal profile (legacy step 4, same arithmetic)
-    X = np.arange(-26, 26.001, 0.5)
-    gap = G.perfil_dorsal(r['_pos'], est, ab, X)
+    limit = SPRING_ONLY_LIMIT if spring_only else DORSAL_LIMIT
+    if spring_only:
+        X = np.arange(-SPRING_ONLY_HALF, SPRING_ONLY_HALF + 0.001, 0.5)
+        half_p = SPRING_ONLY_HALF + 0.5                    # window of the profile only; fit and verification keep theirs
+        ab_p = {z: FF.FastAperture(A.poly, half_p) for z, A in ab.items()}
+    else:
+        X = np.arange(-26, 26.001, 0.5)
+        half_p, ab_p = half, ab
+    Xs = np.arange(-26, 26.001, 0.5)                       # window of the prediction and of the check on the solid
+    gap = G.perfil_dorsal(r['_pos'], est, ab_p, X)
     has = ~np.isnan(gap)
     if has.sum() < 10:
         raise CustomStop('refused', 'custom_few_points')
     gap_f = np.interp(X, X[has], gap[has])
-    taper = (1 - G.smooth(-X, 12., 24.)) * (1 - G.smooth(X, 20., 26.))
+    if spring_only:
+        taper = (1 - G.smooth(-X, *SPRING_ONLY_TAPER)) * (1 - G.smooth(X, *SPRING_ONLY_TAPER))
+    else:
+        taper = (1 - G.smooth(-X, 12., 24.)) * (1 - G.smooth(X, 20., 26.))
     from scipy.ndimage import gaussian_filter1d
-    low = np.clip(gap_f + PRELOAD, 0, DORSAL_LIMIT) * taper
+    low = np.clip(gap_f + (-SPRING_ONLY_CLEAR if spring_only else PRELOAD), 0, limit) * taper
     low = gaussian_filter1d(low, 1.5 / 0.5) * taper
     low = np.where(has, low, 0.0)
     xt = np.arange(-39., 39.001, 0.1)
     raise_T4 = -np.interp(xt, G.x_T4_de_xW(X, meta['dw']), low, left=0, right=0)
-    raise_T4 = np.clip(raise_T4, G.FAIXA_B['dorso_min'], G.FAIXA_B['dorso_max'])
+    raise_T4 = np.clip(raise_T4, -limit if spring_only else G.FAIXA_B['dorso_min'], G.FAIXA_B['dorso_max'])
     out_dir.mkdir(parents=True, exist_ok=True)
     dorso_json = out_dir / f'dorso_{name}.json'
-    dorso_json.write_text(json.dumps({'origem': G.VERSAO, 'W': W, 'pose': rel['escolha']['pose'], 'precarga_mm': PRELOAD,
-                                      'limite_mm': DORSAL_LIMIT, 'x_T4': xt.round(3).tolist(), 'raise': raise_T4.round(4).tolist(),
+    dorso_json.write_text(json.dumps({'origem': G.VERSAO, 'W': W, 'pose': rel['escolha']['pose'], 'precarga_mm': (-SPRING_ONLY_CLEAR if spring_only else PRELOAD),
+                                      'limite_mm': limit, 'so_mola': bool(spring_only),
+                                      'x_T4': xt.round(3).tolist(), 'raise': raise_T4.round(4).tolist(),
                                       'X_W': X.tolist(), 'folga_antes': np.round(gap, 3).tolist(), 'abaixamento': low.round(3).tolist()}),
                           encoding='utf8')
 
@@ -690,13 +722,13 @@ def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=No
         o = {}
         for z, A in Aab.items():
             c = np.array(A.poly.exterior.coords)
-            sel = (c[:, 1] > A.ymeio) & (np.abs(c[:, 0] - A.xc) <= half)
+            sel = (c[:, 1] > A.ymeio) & (np.abs(c[:, 0] - A.xc) <= half_p)
             c[sel, 1] -= np.interp(c[sel, 0], X, low)
             o[z] = FF.FastAperture(Polygon(c).buffer(0), half)
         return o
     ab2 = lowered(ab)
-    G0 = G.matriz_folga_dorsal(r['_pos'], est, ab, X)
-    G1 = G.matriz_folga_dorsal(r['_pos'], est, ab2, X)
+    G0 = G.matriz_folga_dorsal(r['_pos'], est, ab, Xs)
+    G1 = G.matriz_folga_dorsal(r['_pos'], est, ab2, Xs)
     before, after = G.resumo_folga(G0), G.resumo_folga(G1)
     after_raw = G.resumo_folga(G1, bruto=True)
     rel['previsao_dorso'] = {'antes': before, 'depois': after, 'depois_bruto': after_raw, 'curso_mm': travel,
@@ -710,7 +742,8 @@ def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=No
     # ---- outputs (same files as the legacy generator, so the build step and the audit trail are unchanged)
     param = {'id': f'scan_{name}', 'W': W, 'dw': meta['dw'], 'dh': meta['dh'], 'esquerda': left,
              'rotulo': 'L' if left else 'R', 'dorso': dorso_json.name, 'faixa_B': G.FAIXA_B,
-             'grade_sha256_variante': meta['sha256'], 'folga_lateral_mm': LATERAL_MIN, 'curso_mm': travel,
+             'grade_sha256_variante': meta['sha256'], 'folga_lateral_mm': need_lat, 'curso_mm': travel,
+             'so_mola': bool(spring_only), 'limite_dorso_mm': limit,
              'manifesto': {'scan_sha256': scan_sha,
                            'gerador_scan_sha256': sha256_file(G.__file__), 'freshcuff_fit_sha256': sha256_file(F.__file__),
                            'fc_core_sha256': sha256_file(__file__), 'fc_fastfit_sha256': sha256_file(FF.__file__),
@@ -721,7 +754,8 @@ def custom_cuff(rd, grid_json, out_dir, name, scan_sha, std_size, manual_note=No
     rel['parametros_cad'] = param
     np.savez(out_dir / 'mao_faixa_cad.npz', **{f'est{i}': np.array(e['poligono'].exterior.coords) for i, e in enumerate(est)},
              **{f'pos{i}': P for i, P in enumerate(r['_pos'])}, z_cuff=np.array([e['z_cuff'] for e in est]),
-             dz=np.array([e['dz'] for e in est]), angulo=ang, origem=np.array(org), W=W, esquerda=left, X=X, abaixamento=low)
+             dz=np.array([e['dz'] for e in est]), angulo=ang, origem=np.array(org), W=W, esquerda=left, X=Xs,
+             abaixamento=np.interp(Xs, X, low), X_perfil=X, abaixamento_perfil=low)
     (out_dir / 'gerador_relatorio.json').write_text(json.dumps(rel, indent=2, ensure_ascii=False, default=str), encoding='utf8')
     return {'W': W, 'meta': meta, 'r': r, 'ab': ab, 'ab2': ab2, 'X': X, 'gap': gap, 'low': low, 'before': before, 'after': after,
             'after_raw': after_raw, 'travel': travel, 'param': param, 'rel': rel, 'est': est, 'ang': ang, 'org': org,
@@ -737,6 +771,7 @@ LOCKS = [  # (legacy id, string key, measurement key, limit text, unit)
     ('G05', 'lock_sidegap', 'vao_lateral_min', '>= 0.6', 'mm'),
     ('G06', 'lock_fasteners', 'fix_desloc_max_mm', 'displacement 0; variant deviation <= 0.1 mm3', 'mm'),
     ('G07', 'lock_slit', 'fenda', '1.95 - 2.25', 'mm'),
+    ('G07L', 'lock_slit_along', 'fenda_extra_max', 'spring only: 0 - travel limit; unchanged outside', 'mm'),
     ('G08', 'lock_shoulder', 'aro_ombro_min', '>= 7.2', 'mm'),
     ('G13', 'lock_size', 'maior', '<= 160', 'mm'),
 ]
@@ -821,12 +856,35 @@ def verify_against_scan(case_dir, stl):
     par = json.loads((case_dir / 'parametros.json').read_text(encoding='utf8'))
     show = lambda dct, k=3: {kk: (round(v, k) if isinstance(v, float) and math.isfinite(v) else v) for kk, v in dct.items()}
     v = CC.veredito(a_raw, bool(b['viavel']), prev_raw, par)
+    edges = None
+    if par.get('so_mola'):
+        # R05h: only the spring moves, over +-SPRING_ONLY_HALF; the gap above is measured over +-26 mm (the legacy spring
+        # zone; beyond it the hand counts in the rigid minimum).  The edges of the moving part are measured here too,
+        # in the same sections and pose, and an overlap there beyond the travel of the spring rejects the cuff as well.
+        abw = {z: FF.FastAperture(A.poly, SPRING_ONLY_HALF) for z, A in ab.items()}
+        Xw = np.arange(-SPRING_ONLY_HALF, SPRING_ONLY_HALF + 1e-9, 0.5)
+        Gw = G.matriz_folga_dorsal(pos, est, abw, Xw)
+        out_ = np.abs(Xw) > float(np.abs(X).max()) + 1e-6
+        with np.errstate(all='ignore'):
+            gmin = np.nanmin(Gw[:, out_], 0) if out_.any() else np.array([])
+        gmin = gmin[np.isfinite(gmin)]
+        ge = Gw[:, out_]
+        ge = ge[np.isfinite(ge)]
+        edges = {'what': 'gap sampled on the generated STL against the rebuilt hand, in the same sections and pose as above',
+                 'half_width_mm': SPRING_ONLY_HALF, 'from_mm': float(np.abs(X).max()), 'stations_with_hand': int(gmin.size),
+                 'stations': int(out_.sum()), 'stations_without_hand': int(out_.sum()) - int(gmin.size),
+                 'closest_section_gap_min_mm': float(gmin.min()) if gmin.size else None,
+                 'closest_section_gap_max_mm': float(gmin.max()) if gmin.size else None,
+                 'closest_section_gap_mean_mm': float(gmin.mean()) if gmin.size else None,
+                 'max_overlap_mm': float(max(0.0, -ge.min())) if ge.size else 0.0}
+        if edges['max_overlap_mm'] > float(v['limites']['curso_mm']):
+            v = dict(v, resultado='REPROVADO', falhas=list(v['falhas']) + ['sobreposição dorsal acima do curso da mola'])
     out = {'stl': stl.name, 'stl_sha256': sha256_file(stl), 'parametros_sha256': sha256_file(case_dir / 'parametros.json'),
            'a_mesma_pose': show(a_raw, 2), 'a_mesma_pose_bruto': a_raw,
            'b_pose_nova': dict(show({k: b[k] for k in ('viavel', 'rigido_min_mm', 'dorso_min_mm', 'lateral_min_mm', 'giro_grau', 'dx_mm', 'dy_mm')}),
                                **G.resumo_folga(Gb)),
            'previsto_depois': prev['depois'],
            'dif_folga_media_corte_proximo_mm': None if v['dif_folga_bruta_mm'] is None else round(v['dif_folga_bruta_mm'], 3),
-           'veredito': v}
+           'veredito': v, 'zona_movel_bordas': edges}
     out = CC.json_seguro(out)
     return out, ab, [(zc[i], pos[i]) for i in range(n)]

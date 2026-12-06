@@ -12,6 +12,7 @@ ARTEC = REPO / 'examples' / 'Artec_Hand.ply'
 
 def pytest_configure(config):
     config.addinivalue_line('markers', 'slow: full pipeline runs (tens of seconds each); deselect with -m "not slow"')
+    config.addinivalue_line('markers', 'partial: partial scans and the scan board (about 20 minutes in all); deselect with -m "not partial"')
     config.addinivalue_line('markers', 'legacy: runs the original R07 code for comparison (about 2 minutes); needs FC_RUN_LEGACY=1')
 
 

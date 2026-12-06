@@ -17,7 +17,7 @@ _T = {
                sec_cap='Grey dashed: standard opening. Teal: your opening (spring face lowered). Brown: your hand. '
                        'Back of the hand up; thumb side left.',
                profile='Personal profile of the spring face', prof_cap='Blue: gap under the standard spring face (closest section). '
-                       'Teal: how much the face is lowered (up to 3 mm).',
+                       'Teal: how much the face is lowered (up to {lim} mm).',
                locks='Manufacturing checks on the generated solid', check='Check', value='Value', limit='Limit', ok='OK', fail='FAIL',
                verify='Generated cuff re-checked against the scan', prov='Provenance', files='Files', msgs='Messages',
                knuckles='from knuckle line', recommended='recommended', by_tape='circumference estimate',
@@ -30,7 +30,7 @@ _T = {
                sec_cap='Cinza tracejado: abertura padrão. Verde-azulado: a sua abertura (face da mola abaixada). Marrom: a sua mão. '
                        'Dorso para cima; polegar à esquerda.',
                profile='Perfil pessoal da face da mola', prof_cap='Azul: folga sob a face padrão (corte mais próximo). '
-                       'Verde-azulado: quanto a face é abaixada (até 3 mm).',
+                       'Verde-azulado: quanto a face é abaixada (até {lim} mm).',
                locks='Travas de fabricação no sólido gerado', check='Trava', value='Valor', limit='Limite', ok='OK', fail='FALHA',
                verify='Cuff gerado conferido contra o scan', prov='Proveniência', files='Arquivos', msgs='Mensagens',
                knuckles='da linha dos nós', recommended='recomendado', by_tape='estimativa pela volta',
@@ -126,11 +126,17 @@ def render(rep, lang='en'):
              % (_e(t['title']), 'ok' if ok else 'bad', _e(t['ready'] if ok else t['stopped']), _e(t['print'])))
     o.append('<p class="muted">%s</p>' % _e(rep.get('notice', '')))
     sc, lm = rep.get('scan') or {}, rep.get('landmarks') or {}
+    pt = rep.get('partial') or None
+    est = ' (estimate: palm rebuilt, not scanned)' if pt else ''
     o.append('<h2>%s / %s</h2><div class="kv">' % (_e(t['scan']), _e(t['hand'])))
-    rows = [('File', sc.get('file')), ('Triangles', sc.get('faces')), ('Units', '%s (x%s mm)' % (sc.get('units'), sc.get('mm_per_unit'))),
-            ('Hand side', lm.get('side')), ('Around the knuckles (scan)', '%s cm' % _f(lm.get('knuckle_circumference_cm'), 1)),
+    solid = ' (rebuilt hand solid, not your file)' if pt else ''      # R05h: a partial scan is read through its solid
+    rows = [('File', sc.get('file')), ('Triangles' + solid, sc.get('faces')), ('Units' + solid, '%s (x%s mm)' % (sc.get('units'), sc.get('mm_per_unit'))),
+            ('Hand side', lm.get('side')), ('Around the knuckles (scan)' + est, '%s cm' % _f(lm.get('knuckle_circumference_cm'), 1)),
             ('Tape measurement', '%s cm' % _f(rep.get('tape_cm'), 1) if rep.get('tape_cm') is not None else 'not given'),
-            ('Knuckle width x thickness', '%s x %s mm' % (_f(lm.get('knuckle_width_mm'), 1), _f(lm.get('knuckle_thickness_mm'), 1))),
+            ('Knuckle width x thickness' + ((' (rebuilt solid: width fitted to the caliper, thickness from the height scanned on the board)'
+                                              if ((pt.get('preparation') or {}).get('thickness_reference_mm') or {}).get('from') == 'scan_on_board'
+                                              else ' (solid fitted to the caliper)') if pt else ''),
+             '%s x %s mm' % (_f(lm.get('knuckle_width_mm'), 1), _f(lm.get('knuckle_thickness_mm'), 1))),
             ('Landmarks', 'found automatically' if lm.get('found_automatically') else 'set or confirmed by hand')]
     for k, v in rows:
         o.append('<div>%s</div><div>%s</div>' % (_e(k), _e(v)))
@@ -138,20 +144,53 @@ def render(rep, lang='en'):
     if cu:
         p = cu.get('predicted') or {}
         o.append('<h2>%s</h2><div class="kv">' % _e(t['custom']))
-        for k, v in [('Opening width W', '%s mm (%s hand, base variant %s)' % (_f(cu.get('W'), 1), cu.get('side'), cu.get('variant'))),
+        w_why = (' - the opening of size %s, the size tried with the sizing rings' % pt.get('ring_size')) if pt else ''
+        for k, v in [('Opening width W', '%s mm (%s hand, base variant %s)%s' % (_f(cu.get('W'), 1), cu.get('side'), cu.get('variant'), w_why)),
                      ('Spring face lowered up to', '%s mm' % _f(-(cu.get('dorsal_profile_mm_min') or 0))),
                      ('Gap under the spring, closest section (mean)', '%s mm standard face -> %s mm personal profile' % (_f(p.get('closest_section_gap_before')), _f(p.get('after')))),
                      ('Width within 0.5 mm of the spring', '%s %%' % _f(100 * (p.get('share_le_0p5') or 0), 0)),
-                     ('Largest predicted overlap', '%s mm (spring travel %s mm)' % (_f(p.get('max_overlap')), _f(cu.get('spring_travel_mm'), 1))),
-                     ('Side clearance / palm compression', '%s mm / %s mm' % (_f(cu.get('lateral_clearance_mm')), _f(cu.get('palm_compression_mm'))))]:
+                     ('Largest predicted overlap', '%s mm (nominal spring travel %s mm)' % (_f(p.get('max_overlap')), _f(cu.get('spring_travel_mm'), 1))),
+                     ('Side clearance / palm compression' + est, '%s mm / %s mm' % (_f(cu.get('lateral_clearance_mm')), _f(cu.get('palm_compression_mm'))))]:
+            o.append('<div>%s</div><div>%s</div>' % (_e(k), _e(v)))
+        o.append('</div>')
+    if pt:
+        pr = pt.get('preparation') or {}
+        bd = pr.get('band') or {}
+        tref = pr.get('thickness_reference_mm') or {}
+        o.append('<h2>Partial scan: measured and assumed</h2><div class="kv">')
+        rows = [('Measured', pt.get('what_is_measured')), ('Assumed', pt.get('what_is_assumed')),
+                ('Size', 'size %s - %s' % (pt.get('ring_size'), pt.get('size_from'))),
+                ('Scale', '%s mm per file unit, from: %s' % (_f(pr.get('mm_per_unit'), 2), pr.get('scale_source'))),
+                ('Width across the knuckles', '%s mm on the scan, %s mm by caliper; solid scaled across by %s'
+                 % (_f(pr.get('width_scan_mm'), 1), _f(pr.get('width_caliper_mm'), 1), _f(pr.get('width_fit_factor'), 3))),
+                (('Lowered to the height scanned at the knuckles' if tref.get('from') == 'scan_on_board' else 'Lowered to the caliper thickness'),
+                 'up to %s mm in the band' % _f(bd.get('lowered_up_to_mm'), 1)),
+                ('Back of the hand under the spring', '%s %% within 1.5 mm of a scan point; widest stretch filled in %s mm; smoothed by up to %s mm (mean %s mm)'
+                 % (_f(100 * (bd.get('spring_face_scanned_share') or 0), 0), _f((bd.get('spring_face') or {}).get('largest_gap_mm'), 1),
+                    _f(bd.get('spring_face_change_mm')), _f(bd.get('spring_face_change_mean_mm')))),
+                ('Height at the knuckles above the ' + (tref.get('height_above') or 'table'), '%s mm on the scan; caliper thickness %s mm; thickness used: %s (%s mm)'
+                 % (_f(bd.get('height_at_knuckles_scan_mm'), 1), _f((bd.get('thickness_solid_mm') or {}).get('caliper'), 1),
+                    'the scanned height' if tref.get('from') == 'scan_on_board' else 'the caliper', _f(tref.get('value'), 1))),
+                ('Edge along the thumb web', 'assumed (rounded, %s mm)' % _f(bd.get('thumb_web_edge_assumed_mm'), 0) if pr.get('thumb_web_cut_mm') else 'as scanned')]
+        bc = pt.get('band_check') or {}
+        if abs(float(bc.get('moved_mm') or 0.0)) > 1e-6:
+            rows.append(('Band moved from where it was found', '%s mm; width and scan support re-checked there; the thickness '
+                         'reference and the relief are from the band where it was found' % _f(bc.get('moved_mm'), 1, True)))
+        for c in pr.get('checks') or []:
+            rows.append(('Check: ' + str(c.get('code', '')).replace('partial_', ''),
+                         'FAILED' if not c.get('ok') else ('skipped (not seen in the scan)' if c.get('seen') is False else 'passed')))
+        for k, v in rows:
             o.append('<div>%s</div><div>%s</div>' % (_e(k), _e(v)))
         o.append('</div>')
     if an.get('sections'):
         o.append('<h2>%s</h2><div class="grid">%s</div><p class="muted">%s</p>'
                  % (_e(t['sections']), ''.join(_section_svg(s, t) for s in an['sections']), _e(t['sec_cap'])))
     if cu.get('profile'):
-        o.append('<h2>%s</h2><figure>%s<figcaption>%s</figcaption></figure>' % (_e(t['profile']), _profile_svg(cu['profile']), _e(t['prof_cap'])))
+        o.append('<h2>%s</h2><figure>%s<figcaption>%s</figcaption></figure>' % (_e(t['profile']), _profile_svg(cu['profile']), _e(t['prof_cap'].replace('{lim}', _f(cu.get('dorsal_limit_mm', 3.0), 0)))))
     if an.get('sizes'):
+        if pt:
+            o.append('<p class="muted">Partial scan: the table of sizes below is computed on the rebuilt palm. "Fits" and the side and palm '
+                     'figures in it are estimates, not a verified fit; the size is the one tried with the sizing rings.</p>')
         o.append('<h2>%s</h2><table><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>'
                  % tuple(_e(t[k]) for k in ('sizes', 'size', 'fits', 'rigid', 'dorsal', 'lateral', 'note')))
         for s in an['sizes']:
@@ -183,9 +222,19 @@ def render(rep, lang='en'):
     vf = rep.get('verification')
     if vf:
         sp, lim = vf.get('same_pose') or {}, vf.get('limits') or {}
-        o.append('<h2>%s</h2><p><span class="badge %s">%s</span></p><div class="kv">' % (_e(t['verify']), 'ok' if vf.get('verdict') == 'approved' else 'bad', _e(vf.get('verdict'))))
-        for k, v in [('Gap under the spring on the generated solid', '%s mm (prediction differs by %s mm; limit %s)' % (_f(sp.get('closest_section_gap')), _f(vf.get('gap_difference_mm'), 3, True), _f(lim.get('gap_difference_mm')))),
-                     ('Largest overlap', '%s mm (limit %s)' % (_f(sp.get('max_overlap')), _f(lim.get('spring_travel_mm'), 1))),
+        vt = t['verify'] if not rep.get('partial') else ('Cuff gerado conferido contra a mão reconstruída (dorso escaneado, palma suposta)' if lang == 'pt'
+                                                         else 'Generated cuff re-checked against the rebuilt hand (back scanned, palm assumed)')
+        o.append('<h2>%s</h2><p><span class="badge %s">%s</span></p><div class="kv">' % (_e(vt), 'ok' if vf.get('verdict') == 'approved' else 'bad', _e(vf.get('verdict'))))
+        ed = vf.get('moving_zone_edges') or None
+        rows_v = [('Gap under the spring on the generated solid, +-26 mm', '%s mm (prediction differs by %s mm; limit %s)' % (_f(sp.get('closest_section_gap')), _f(vf.get('gap_difference_mm'), 3, True), _f(lim.get('gap_difference_mm')))),
+                  ('Largest overlap, +-26 mm', '%s mm (limit: nominal spring travel %s mm)' % (_f(sp.get('max_overlap')), _f(lim.get('spring_travel_mm'), 1)))]
+        if ed:
+            rows_v.append(('Edges of the moving spring, %s to %s mm (gap sampled on the STL against the rebuilt hand)' % (_f(ed.get('from_mm'), 0), _f(ed.get('half_width_mm'), 0)),
+                           'gap %s to %s mm (closest section) at %s of %s stations; no hand at the other %s (not available); largest overlap %s mm'
+                           % (_f(ed.get('closest_section_gap_min_mm')), _f(ed.get('closest_section_gap_max_mm')), ed.get('stations_with_hand'),
+                              ed.get('stations'), ed.get('stations_without_hand'), _f(ed.get('max_overlap_mm')))))
+        for k, v in rows_v + [
+                     ('Rigid minimum', '%s mm (limit %s)' % (_f(sp.get('rigid_min'), 2, True), _f(lim.get('rigid_min_mm'), 1, True))),
                      ('Rigid minimum', '%s mm (limit %s)' % (_f(sp.get('rigid_min'), 2, True), _f(lim.get('rigid_min_mm'), 1, True))),
                      ('Side clearance', '%s mm (minimum %s)' % (_f(sp.get('lateral_min')), _f(lim.get('lateral_min_mm')))),
                      ('Hand seats in the generated opening (free search)', (vf.get('free_pose') or {}).get('seats'))]:

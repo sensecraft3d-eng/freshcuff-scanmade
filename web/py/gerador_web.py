@@ -35,10 +35,45 @@ def medir(m, dw, dh):
                 aro_ombro_min=float(min(v for _, v in st)), fenda=float(np.ptp(ns['yvals'](n[2], 0))),
                 maior=float(max(m.extents)))
 
+def fenda_ao_longo(m, m0, metade, passo=1.0, margem=4.0):
+    """R05h: a fenda medida ao longo da zona movel (meia altura, z=13,003), contra a fenda da variante padrao m0 no mesmo x.
+    No modo 'so a mola' a fenda so pode crescer (a mola desce), ate o limite do perfil; fora da zona movel fica igual.
+    R05i: as estacoes sao as que a variante padrao mede; cada uma tem de ser medida tambem na peca (faltando = 0), e
+    os quatro trechos (dentro/fora da zona, de cada lado) precisam de estacoes."""
+    ns = _medidas()
+    s, s0 = ns['sections'](m, 13.003)[2], ns['sections'](m0, 13.003)[2]
+
+    def larg(sec, x):
+        try:
+            ys = ns['yvals'](sec, x)
+            return float(np.ptp(ys)) if len(ys) >= 2 else None
+        except Exception:
+            return None
+    dentro, fora, faltando = [], [], 0
+    lados = {'dentro_esq': 0, 'dentro_dir': 0, 'fora_esq': 0, 'fora_dir': 0}
+    for x in np.arange(-(metade + margem), metade + margem + 1e-9, passo):
+        b = larg(s0, x)
+        if b is None:                       # o tamanho padrao nao tem fenda aqui: nao e estacao
+            continue
+        a = larg(s, x)
+        if a is None:
+            faltando += 1
+            continue
+        zona = 'dentro' if abs(x) <= metade else 'fora'
+        lados[zona + ('_esq' if x < 0 else '_dir')] += 1
+        (dentro if zona == 'dentro' else fora).append(a - b)
+    nan = float('nan')
+    return dict(fenda_extra_min=float(min(dentro + fora)) if (dentro or fora) else nan,
+                fenda_extra_max=float(max(dentro)) if dentro else nan,
+                fenda_extra_fora_max=float(max(abs(v) for v in fora)) if fora else nan,
+                fenda_estacoes=len(dentro) + len(fora), fenda_estacoes_faltando=faltando,
+                fenda_estacoes_min_trecho=min(lados.values()))
+
 def mostrar(r):
     return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()}
 
-def trava(r):
+def trava(r, so_mola_limite=None):
+    """so_mola_limite (mm): cuff em que so a mola desce (R05); a fenda cresce ate esse tanto alem da nominal."""
     import math
     f = []
     if not all(math.isfinite(v) for v in r.values() if isinstance(v, (int, float)) and not isinstance(v, bool)):
@@ -48,7 +83,12 @@ def trava(r):
     if r['lamina_min'] < 0.85: f.append('G04')
     if r['vao_lateral_min'] < 0.6: f.append('G05')
     if r['fix_desloc_max_mm'] > 1e-9 or r['fix_variante_mm3'] > 0.1: f.append('G06')
-    if not (1.95 <= r['fenda'] <= 2.25): f.append('G07')
+    if not (1.95 <= r['fenda'] <= 2.25 + (float(so_mola_limite) if so_mola_limite else 0.0)): f.append('G07')
+    if so_mola_limite:      # R05h: a fenda ao longo da zona movel, contra a do tamanho padrao no mesmo ponto
+        ok = r.get('fenda_estacoes', 0) >= 20 and r.get('fenda_estacoes_faltando', 1) == 0 \
+            and r.get('fenda_estacoes_min_trecho', 0) >= 3 and r.get('fenda_extra_min', -1) >= -0.05 \
+            and r.get('fenda_extra_max', 99) <= float(so_mola_limite) + 0.05 and r.get('fenda_extra_fora_max', 99) <= 0.05
+        if not ok: f.append('G07L')
     if r['aro_ombro_min'] < 7.2: f.append('G08')
     if r['maior'] > 160: f.append('G13')
     return f

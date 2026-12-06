@@ -89,8 +89,27 @@ def contornos_com_dorso(raise_json):
     padrao = ns['contours']                       # contours() sem o acrescimo pessoal
     exec(s, ns)
     out = ns['contours']()
-    out['outer'] = padrao()['outer']              # lado de fora igual ao do tamanho padrao
+    std = padrao()
+    out['outer'] = std['outer']                   # lado de fora igual ao do tamanho padrao
+    if d.get('so_mola'):
+        # R05 (Pedro, 04/12/2026: "so a mola deve acompanhar o formato"; "quando a mao fecha, a mola acompanha para
+        # nao apertar"): so a mola recebe o perfil pessoal.  A parede de baixo da fenda (as costas da mola, a menos de
+        # SO_MOLA_COSTAS mm da pele padrao) desce com a pele; a parede de cima fica igual a do tamanho padrao, entao a
+        # moldura nao engrossa e a fenda cresce do tanto que a mola desceu: e o curso para o dorso subir.
+        from shapely.geometry import LinearRing, Point
+        sk0 = LinearRing(std['skin'])
+        slot = out['slot'].copy()
+        for j, p0 in enumerate(std['slot']):
+            if sk0.distance(Point(p0)) >= SO_MOLA_COSTAS:
+                slot[j] = std['slot'][j]
+        out['slot'] = slot
+        # onde o perfil pessoal e inclinado a mola afinaria (o deslocamento e vertical): devolve a espessura normal
+        # do tamanho padrao as costas da mola, ponto a ponto (mesma regra de restaura_lamina)
+        out = restaura_lamina(out, std)
     return out
+
+
+SO_MOLA_COSTAS = 1.6      # mm: a mola tem ~0,9 mm; a parede de cima da fenda fica a ~3,0 mm da pele
 
 def main(out, tam, DW, DH, esquerda=False, nome=None, dorso=None):
     out.mkdir(parents=True, exist_ok=False)
