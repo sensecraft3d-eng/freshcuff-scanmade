@@ -26,7 +26,7 @@ FreshCuff is my entry for the FreshStart brief of MakerWorld's *Make for Good* a
 | **A scan of the whole hand**, as one closed mesh (handheld scanner, or a phone app that gives a closed mesh) | Open the [web app](https://sensecraft3d-eng.github.io/freshcuff-scanmade/) and load the scan. Nothing to install. [How to scan](docs/SCANNING.md) | A check against all seven sizes. A custom cuff only if every check passes and the cuff opening is in the custom range. For a custom cuff you also need one tape measurement |
 | **Only a phone scan of the back of the hand** | Print the [scan board](cad/scan_board/README.md), scan the hand on it, and run the command line. [Guide](docs/PARTIAL_SCANS.md) | A custom cuff only if every check passes and the size you tried is in the custom range. You also need the sizing rings and two caliper measurements of the hand. The sizing rings give the size; the scan shapes the spring |
 
-The custom range is narrow for now: a cuff opening 80–84 mm wide, which is size 4. (This is the width of the cuff opening, not a measurement of the hand.) For every other hand, and whenever a check fails, the answer is a standard size, found with the sizing rings.
+The custom range is narrow for now: a cuff opening 80–84 mm wide, which is size 4. (This is the width of the cuff opening, not a measurement of the hand.) For every other hand, and whenever a check fails, no custom cuff is made: try the sizing rings, and use a standard cuff only if its ring fits.
 
 <p align="center">
   <img src="docs/img/05-scan-board.png" width="60%" alt="The printed scan board for the right hand: a flat plate with four coded square markers, a black bar, and a cradle where the palm rests">
