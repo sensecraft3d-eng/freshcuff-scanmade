@@ -1228,7 +1228,8 @@ def build(work_dir, grid_dir, data_dir, progress=None):
                             else 'your caliper measurements') +
                          ' and the size is the one you tried. Geometry checked against that rebuilt hand; the real fit '
                          'depends on a physical dry-fit. ' if an.get('partial') else
-                         'Experimental. Geometry checked in CAD against the scan; the real fit depends on a physical dry-fit. ') +
+                         'Experimental. Geometry checked in CAD against the scan. The author has not printed or worn a cuff made from a full '
+                         'scan; the real fit depends on a physical dry-fit. ') +
                         'Not a medical device. Review the 3MF in the slicer before printing.'}
     rj = b_dir / 'report.json'
     rj.write_text(json.dumps(_clean(report), indent=1, ensure_ascii=False), encoding='utf8')

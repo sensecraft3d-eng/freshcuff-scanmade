@@ -393,7 +393,7 @@ function renderFit() {
         ${Number.isFinite(p.max_overlap) ? `<dt>${esc(t('custom_overlap'))}</dt><dd>${fmtNum(p.max_overlap, 2)} mm</dd>` : ''}
         ${Number.isFinite(p.share_le_0p5) ? `<dt>${esc(t('custom_share'))}</dt><dd>${fmtNum(p.share_le_0p5 * 100, 0)} %</dd>` : ''}
         ${Number.isFinite(c.dorsal_profile_mm_min) ? `<dt>${esc(t('custom_lowered'))}</dt><dd>${fmtNum(Math.abs(c.dorsal_profile_mm_min), 1)} mm</dd>` : ''}
-      </dl>`;
+      </dl>${Number.isFinite(p.share_le_0p5) ? `<p class="rec-sub">${esc(t('custom_share_note'))}</p>` : ''}`;
     $('#s3-actions').innerHTML = `<button type="button" class="btn btn-primary btn-lg" id="s3-build"><span>${esc(t('build_btn'))}</span><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     $('#s3-build').addEventListener('click', runBuild);
     if (!confirmed) { $('#s3-build').disabled = true; $('#s3-build').setAttribute('aria-describedby', 'tape-why-short'); }

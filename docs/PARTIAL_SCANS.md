@@ -41,6 +41,9 @@ A printed plate the hand rests on while it is scanned. It replaces the loose ref
 The files to print it, for the right and the left hand, are in [`cad/scan_board/`](../cad/scan_board/README.md). The
 right board has been printed and used; the left board has not been printed yet.
 
+<p align="center"><img src="img/05-scan-board.png" width="70%" alt="The printed scan board for the right hand: a flat plate with four coded square markers in the corners, a black bar, texture dots, a cradle where the palm rests and a thin blade that goes between the middle and ring fingers"></p>
+<p align="center"><em>Drawing of the right-hand board, made from the print files.</em></p>
+
 | On the board | What the software takes from it |
 | --- | --- |
 | Four coded square markers (32 mm), one in each corner | Scale (from the distances between their centres), direction of the fingers, and which hand: the right-hand board carries markers 0-3 and the left-hand board 4-7. A mirrored marker does not read, so the two boards are different prints and a mirrored export is refused |
