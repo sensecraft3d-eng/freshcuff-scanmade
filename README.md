@@ -24,7 +24,7 @@ FreshCuff is my entry for the FreshStart brief of MakerWorld's *Make for Good* a
 |---|---|---|
 | **No scan** | Print the sizing rings from [MakerWorld](https://makerworld.com/en/models/3595433) and pick the ring that fits | A standard cuff, size 1 to 7 |
 | **A scan of the whole hand**, as one closed mesh (handheld scanner, or a phone app that gives a closed mesh) | Open the [web app](https://sensecraft3d-eng.github.io/freshcuff-scanmade/) and load the scan. Nothing to install. [How to scan](docs/SCANNING.md) | A check against all seven sizes. A custom cuff only if every check passes and the cuff opening is in the custom range. For a custom cuff you also need one tape measurement |
-| **Only a phone scan of the back of the hand** | Print the [scan board](cad/scan_board/README.md), scan the hand on it, and run the command line. [Guide](docs/PARTIAL_SCANS.md) | A custom cuff only if every check passes and the size you tried is in the custom range. You also need the sizing rings and two caliper measurements of the hand. The sizing rings give the size; the scan shapes the spring |
+| **Only a phone scan of the back of the hand**, in colour | Use this path if the size 4 sizing ring fits. Print the [scan board](cad/scan_board/README.md), scan the hand on it, and run the command line. [Guide](docs/PARTIAL_SCANS.md) | A custom cuff only if every check passes. You also need the sizing rings and two caliper measurements: the width and the thickness of the hand at the knuckles. The sizing rings give the size; the scan shapes the spring |
 
 The custom range is narrow for now: a cuff opening 80–84 mm wide, which is size 4. (This is the width of the cuff opening, not a measurement of the hand.) For every other hand, and whenever a check fails, no custom cuff is made: try the sizing rings, and use a standard cuff only if its ring fits.
 
@@ -53,7 +53,7 @@ The steps below are for a **full scan** of the hand (the browser app, or the com
 
 ## Why fit from a scan?
 
-Two hands with the same knuckle width can have quite different backs: one flat, one strongly arched, one sloping toward the thumb. A tape measure cannot see that, so a standard size can sit well on one of those hands and leave a gap or a pressure point on the other. In an earlier one-hand study I did this by hand on the hand scan shared with MakerWorld's PaddleUp brief. A cuff shaped to that hand kept the spring within 0.5 mm of the skin, or touching it, at 73% of the sampled positions. The standard sizes managed 0–8%. This app automates that method. Details are in [docs/METHOD.md](docs/METHOD.md).
+Two hands with the same knuckle width can have quite different backs: one flat, one strongly arched, one sloping toward the thumb. A tape measure cannot see that, so a standard size can sit well on one of those hands and leave a gap or a pressure point on the other. In an earlier one-hand study I did this by hand on the hand scan shared with MakerWorld's PaddleUp brief. In that CAD study I counted the sampled positions where the gap between the spring and the hand model was 0.5 mm or less; contact and overlap between the rigid models counted too. The result was 73% for the cuff shaped to that hand, and 0–8% for the seven standard sizes. This app automates that method. Details are in [docs/METHOD.md](docs/METHOD.md).
 
 ## Privacy
 
