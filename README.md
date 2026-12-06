@@ -53,7 +53,7 @@ The steps below are for a **full scan** of the hand (the browser app, or the com
 
 ## Why fit from a scan?
 
-Two hands with the same knuckle width can have quite different backs: one flat, one strongly arched, one sloping toward the thumb. A tape measure cannot see that, so a standard size can sit well on one of those hands and leave a gap or a pressure point on the other. In an earlier one-hand study I did this by hand on the hand scan shared with MakerWorld's PaddleUp brief. In that CAD study I counted the sampled positions where the gap between the spring and the hand model was 0.5 mm or less; contact and overlap between the rigid models counted too. The result was 73% for the cuff shaped to that hand, and 0–8% for the seven standard sizes. This app automates that method. Details are in [docs/METHOD.md](docs/METHOD.md).
+Two hands with the same knuckle width can have quite different backs: one flat, one strongly arched, one sloping toward the thumb. A tape measure cannot see that, so a standard size can sit well on one of those hands and leave a gap or a pressure point on the other. In an earlier one-hand study I did this by hand on the hand scan shared with MakerWorld's PaddleUp brief. In that CAD study I counted the sampled positions where the gap between the spring and the hand model was 0.5 mm or less; contact and overlap between the rigid models counted too. The result was 73% for the cuff shaped to that hand. The four standard sizes that could seat the hand model, sizes 4 to 7, ranged from 0% to 8%. The hand model could not seat in sizes 1 to 3. This app automates that method. Details are in [docs/METHOD.md](docs/METHOD.md).
 
 ## Privacy
 

@@ -30,7 +30,8 @@ export function buildReport({ prep, ana, build, overrides, changes, snaps, scanN
       <table class="kv"><tr><td>${esc(t('custom_pred'))}</td><td class="n">${mm(p.closest_section_gap_before)} → ${mm(p.after)}</td></tr>
       <tr><td>${esc(t('custom_overlap'))}</td><td class="n">${mm(p.max_overlap)}</td></tr>
       ${Number.isFinite(p.share_le_0p5) ? `<tr><td>${esc(t('custom_share'))}</td><td class="n">${fmtNum(p.share_le_0p5 * 100, 0)} %</td></tr>` : ''}
-      ${Number.isFinite(c.dorsal_profile_mm_min) ? `<tr><td>${esc(t('custom_lowered'))}</td><td class="n">${mm(Math.abs(c.dorsal_profile_mm_min))}</td></tr>` : ''}</table>`;
+      ${Number.isFinite(c.dorsal_profile_mm_min) ? `<tr><td>${esc(t('custom_lowered'))}</td><td class="n">${mm(Math.abs(c.dorsal_profile_mm_min))}</td></tr>` : ''}</table>
+      ${Number.isFinite(p.share_le_0p5) ? `<p class="muted">${esc(t('custom_share_note'))}</p>` : ''}`;
   } else if (ana?.status === 'no_verified_standard_fit' || (ana && ana.recommended_size == null && ana.status !== 'refused')) {
     recHtml = `<h2>${esc(t('nofit_title'))}</h2><p>${esc(t('nofit_lead'))}</p><ul><li>${esc(t('nofit_1'))}</li><li>${esc(t('nofit_2'))}</li></ul>
       ${Number.isFinite(ana.size_by_tape) ? `<p class="muted">${esc(t(ana.size_by_tape_source === 'tape' ? 'nofit_est_tape' : 'nofit_est', { n: ana.size_by_tape }))}</p>` : ''}<p>https://makerworld.com/en/models/3595433</p>`;
