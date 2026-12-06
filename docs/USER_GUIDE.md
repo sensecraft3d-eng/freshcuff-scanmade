@@ -2,7 +2,7 @@
 
 *For the person who will wear a FreshCuff, and for family members, carers and therapists who help them.*
 
-> **Experimental custom cuffs.** A custom cuff made with FreshCuff ScanMade has been checked in CAD only and has **not yet been tested on a real wearer**. So far, only the standard size-4 cuff has been worn: by me, during development. Please read [Safety](#safety) before the first fitting.
+> **Experimental custom cuffs.** Custom cuffs from a full scan have been checked in CAD only. Custom cuffs from a phone scan on the scan board (see [Partial scans](PARTIAL_SCANS.md)) have been tried on one hand only, mine: five versions from one scan while the spring was tuned. Nobody else has worn a custom cuff yet. Please read [Safety](#safety) before the first fitting.
 
 ## What FreshCuff is
 
@@ -44,10 +44,12 @@ It comes in **seven standard sizes**, with printable **sizing rings** to find yo
 
 ```mermaid
 flowchart TD
-    A[Measure around the knuckles<br/>and print the sizing rings] --> B{Do you have a<br/>3D scan of the hand?}
+    A[Print the sizing rings<br/>a tape around the knuckles<br/>gives a starting size] --> B{Do you have a<br/>3D scan of the hand?}
     B -->|no| S[Print the standard size<br/>the rings suggest]
-    B -->|yes| C[Run FreshCuff ScanMade<br/>in your browser]
-    C --> D{Custom range?}
+    B -->|full scan| C[Tape around the knuckles,<br/>then FreshCuff ScanMade<br/>in your browser]
+    B -->|back of the hand only,<br/>phone scan| P[Caliper and the size<br/>that fits in the rings,<br/>then the command line,<br/>partial mode, see PARTIAL_SCANS]
+    C --> D{Custom range<br/>and all checks pass?}
+    P --> D
     D -->|no| S
     D -->|yes| E[Custom cuff files<br/>+ fit report]
     S --> F[Maker prints and assembles<br/>see MAKER_GUIDE]
@@ -56,6 +58,10 @@ flowchart TD
 ```
 
 ### Using the app (if you have a scan)
+
+The app in the browser reads a **full scan** of the hand. A phone scan of the back of the hand only (a partial
+scan, with the scan board or a ruler) goes through the command line instead: see [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
+It uses your caliper measurements and the size you tried with the sizing rings, not the tape.
 
 1. Open <https://sensecraft3d-eng.github.io/freshcuff-scanmade/> on a computer, or the offline launcher. Your scan **stays on your computer**.
 2. Choose your scan file and enter:

@@ -38,6 +38,11 @@ scans/
 *.stp
 cad/**/*.stl
 !cad/assets/**
+!cad/scan_board/scan_board_right_base.stl
+!cad/scan_board/scan_board_right_inlay.stl
+!cad/scan_board/scan_board_left_base.stl
+!cad/scan_board/scan_board_left_inlay.stl
+!cad/scan_board/scan_board_thumb_peg.stl
 
 # --- Pages build folder
 _site/

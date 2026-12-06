@@ -16,12 +16,14 @@ FreshCuff ScanMade is the companion app. It reads a scan of your hand, checks it
 
 > [!WARNING]
 > **Experimental. Not yet validated on a real wearer.**
-> - So far the generated cuffs have been checked **in CAD only** (geometry against the scan). Nobody has worn a custom cuff from this app yet.
+> - Custom cuffs from a full scan have been checked **in CAD only** (geometry against the scan). Custom cuffs from a phone scan on the scan board ([partial scans](docs/PARTIAL_SCANS.md)) have been tried on one hand only, mine: five versions from one scan while the spring was tuned. Nobody else has worn a custom cuff from this app yet.
 > - My own hand (Pedro, SenseCraft) has already been scanned by a professional scanning service (EinScan Rigil). I am waiting to receive the files. When they arrive I will run the generator on my hand, print and wear the cuff, and correct the generator if needed. Progress is tracked in [docs/VALIDATION.md](docs/VALIDATION.md).
 > - **FreshCuff is not a medical device.** Always dry-fit first, stop if anything hurts or feels too tight, and check the skin after use. If you have fragile skin, poor sensation or circulation problems, ask a clinician (for example an occupational therapist) before using it.
 > - If you have a hand scan and try the app, **your feedback is very welcome**. See [Feedback](#feedback).
 
 ## What it does
+
+The steps below are for a **full scan** of the hand (the browser app, or the command line). A phone scan of only the back of the hand goes through the command line in partial mode, and some steps differ there: the width is the opening of the standard size you tried with the sizing rings, on the scan board only the spring moves (by up to 6 mm), and the cuff is checked against the hand rebuilt from the scan. See [docs/PARTIAL_SCANS.md](docs/PARTIAL_SCANS.md).
 
 1. **Reads your scan.** STL, OBJ, PLY or GLB (also a single-file glTF or a text-based USDZ), in any orientation. It works out the units (metres, centimetres or millimetres), whether it is a left or right hand, which side is the back of the hand, and where the knuckles and thumb are. You see the result in 3D and can correct it before going on.
 2. **Finds the band.** This is the 26 mm strip just behind the knuckles where the cuff sits. The app samples it at five cross-sections.
@@ -76,6 +78,8 @@ The CLI uses the same Python code as the web app and writes the same files: repo
 
 ## Scanning your hand
 
+This section is for a **full scan** of the hand (the browser app). A phone scan of only the back of the hand, on the scan board or with a ruler, goes through the command line instead, with a caliper and the size you tried with the sizing rings in place of the tape: see [docs/PARTIAL_SCANS.md](docs/PARTIAL_SCANS.md).
+
 You can use a phone app (Polycam, Scaniverse, KIRI Engine, Heges, 3d Scanner App) or a handheld scanner (EinScan, Revopoint, Creality, Bambu Lab S1). The pose matters most:
 
 - open, relaxed hand;
@@ -121,10 +125,10 @@ Full checklist, other Bambu Lab printers and checks before handing the cuff over
 | Checked | Status |
 |---|---|
 | Generated solid passes the manufacturing checks (wall and spring thickness, slot, single watertight body, fasteners untouched) | Yes, automatically, on every cuff |
-| Generated cuff re-checked against the scan | Yes, automatically, on every cuff |
+| Generated cuff re-checked against the scan | Yes, automatically, on every cuff (partial scans: against the hand rebuilt from the scan, see [PARTIAL_SCANS](docs/PARTIAL_SCANS.md)) |
 | Browser gives the same result as desktop Python | Yes, on the sample scan |
-| Browser solid vs full CAD rebuild | Yes. On the sample scan, 99% of the surface is within 0.019 mm |
-| **Worn by a real person** | **Not yet.** See the [validation plan](docs/VALIDATION.md#validation-plan) |
+| Browser solid vs full CAD rebuild | Yes. On the sample scan (current release, W 82.0 mm), 99% of the surface is within 0.014 mm |
+| **Worn by a real person** | Only custom cuffs from the scan board, on one hand (mine), five versions while the spring was tuned. Not measured, not tried on anyone else. See the [validation plan](docs/VALIDATION.md#validation-plan) |
 
 ## Licence
 

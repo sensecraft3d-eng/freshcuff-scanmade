@@ -1,6 +1,6 @@
 # Validation
 
-> **Status: experimental.** The geometry has been checked in CAD and in software. **No custom cuff from this app has been worn by anyone yet.** This page lists what has been checked, what has not, and how that gap will be closed.
+> **Status: experimental.** The geometry has been checked in CAD and in software. **Only custom cuffs from the scan board have been worn, and only on one hand, mine** (five versions from one scan while the spring was tuned; see [PARTIAL_SCANS.md](PARTIAL_SCANS.md#evidence-so-far)). No custom cuff from a full scan has been worn yet. This page lists what has been checked, what has not, and how that gap will be closed.
 
 - [What has been verified](#what-has-been-verified)
 - [What has not been verified](#what-has-not-been-verified)
@@ -71,7 +71,7 @@ The sample hand belongs to an unknown person and has never worn a cuff. These nu
 
 ### 5. Regression and robustness tests
 
-The test suite (`tests/`, run on every push by GitHub Actions on Linux, Windows and macOS) covers:
+The test suite (`tests/`) runs in GitHub Actions on every pull request and every push to `main`: the fast tests on Linux, Windows and macOS; the slow tests, the partial-scan and scan-board tests, the browser tests and a CAD rebuild on Linux. It covers:
 
 - **Real scans.** The sample scan as a left hand and mirrored as a right hand, with expected variant and results.
 - **Synthetic transforms.** The same scan rotated, translated, scaled (mm, cm, m) and mirrored. The result must not change except where it should (left/right).
@@ -83,17 +83,17 @@ Scans that I am not allowed to redistribute are tested locally and are not in th
 
 
 
-Current suite: 45 fast tests and 39 slow tests (including the full sample-hand pipeline, rotations, metres and mirroring, the release gates — tape required before a custom build, no size recommended unless it passed, no manufacturing files after a failed check — and injected NaN/infinity values), all passing (the CAD tests are skipped where OpenCascade is not installed, the strict CAD hash test runs only in the reference environment, and the slow comparison with the original code runs on request), plus four browser end-to-end tests: the sample hand; orientation fixes and knuckle-line click; the tape gate on a scan loaded as a user file (no tape → blocked, wrong tape → refused, right tape → 3MF); and page states with keyboard checks. The browser tests also check that no request leaves the local computer. In CI, the fast tests run on Linux, Windows and macOS; the slow tests, the browser tests and a CAD rebuild run on Linux; the public site is deployed only after CI passes on the same commit.
+Current suite: 45 fast tests, 40 slow tests and 193 partial-scan and scan-board tests (including the full sample-hand pipeline, rotations, metres and mirroring, the release gates — for a full scan, tape required before a custom build; for a partial scan, caliper measures, the size tried with the rings and, on the board, the confirmation of the hand position; no size recommended unless it passed, no manufacturing files after a failed check — and injected NaN/infinity values), all passing (the CAD tests are skipped where OpenCascade is not installed, the strict CAD hash test runs only in the reference environment, and the slow comparison with the original code runs on request), plus four browser end-to-end tests: the sample hand; orientation fixes and knuckle-line click; the tape gate on a scan loaded as a user file (no tape → blocked, wrong tape → refused, right tape → 3MF); and page states with keyboard checks. The browser tests also check that no request leaves the local computer. In CI, the fast tests run on Linux, Windows and macOS; the slow tests, the partial-scan and scan-board tests (their own job), the browser tests and a CAD rebuild run on Linux; the public site is deployed only after CI passes on the same commit.
 
 ## What has not been verified
 
 | Not yet verified | Why it matters |
 |---|---|
-| **A real person wearing a custom cuff** | This is the main open question. Everything above is geometry. |
+| **A real person wearing a custom cuff from a full scan**, and anyone other than me wearing any custom cuff | This is the main open question. Custom cuffs from the scan board have been tried on one hand only, mine (five versions from one scan, see the change log below). Nothing about them was measured: fit, grip and retention are my impression. |
 | Skin tolerance (0.5 mm) and preload (0.2 mm) | Both are assumptions. They may be too tight or too loose for real skin. |
 | Spring force and deflection | The 2.1 mm travel is a free gap, not a force model |
 | Retention while brushing, wet use | Not modelled at all |
-| Phone-scan accuracy for this purpose | Only the sample scan from a professional scanner has been run through the full pipeline |
+| Phone-scan accuracy for this purpose | Full scans: only the sample scan from a professional scanner has been run through the full pipeline. Partial scans: two real phone scans of the back of the hand (one with a ruler, one on the scan board) gave cuff files that passed the verification against the hand rebuilt from the scan, which is itself partly assumed (the palm); see [PARTIAL_SCANS.md](PARTIAL_SCANS.md#evidence-so-far) |
 | Hands outside the custom range (W 80–84 mm) | Deliberately not offered yet |
 | Long-term durability of a custom spring | The custom spring is lowered toward the hand, but its thickness is checked (≥ 0.85 mm). Fatigue has not been tested. |
 
@@ -140,5 +140,6 @@ Reports of refusals, wrong landmarks and confusing messages are just as useful a
 
 | Date | Version | Result |
 |---|---|---|
-| Not yet publicly released | release candidate | CAD and software checks above. No wearer yet. |
+| Before December 2026 | release candidate | CAD and software checks above. No wearer yet (before the scan board trials below). |
+| December 2026 | partial scans and scan board | Five custom cuffs from one board scan of my right hand tried on that hand while the spring was tuned; the version I preferred sets the current spring settings. Not measured; no other hand. |
 | | | *(my own hand: pending scan files)* |

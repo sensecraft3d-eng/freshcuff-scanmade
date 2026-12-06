@@ -21,7 +21,7 @@ for (const d of ['/app', '/scan', '/work']) py.FS.mkdirTree(d);
 py.FS.mount(py.FS.filesystems.NODEFS, { root: resolve(REPO, 'web') }, '/app');
 py.FS.mount(py.FS.filesystems.NODEFS, { root: dirname(scan) }, '/scan');
 const boot = (Date.now() - t) / 1000;
-py.globals.set('_scan', '/scan/' + scan.split('/').pop());
+py.globals.set('_scan', '/scan/' + scan.split(/[\\/]/).pop());
 py.globals.set('_side', side);
 py.globals.set('_tape', tape);
 let out;

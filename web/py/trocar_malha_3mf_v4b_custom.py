@@ -12,7 +12,7 @@ Nunca sobrescreve (zip em modo 'x'). Mantem os outros objetos (modificadores), c
 import sys, re, zipfile, hashlib, argparse
 import numpy as np, trimesh
 ap=argparse.ArgumentParser(); ap.add_argument('modelo'); ap.add_argument('stl'); ap.add_argument('saida')
-ap.add_argument('--costura-pulseira',action='store_true'); ap.add_argument('--dw',type=float,default=0.); ap.add_argument('--dh',type=float,default=0.); ap.add_argument('--centralizar',action='store_true'); ap.add_argument('--espelhado',action='store_true'); ap.add_argument('--dorso'); a=ap.parse_args()
+ap.add_argument('--costura-pulseira',action='store_true'); ap.add_argument('--dw',type=float,default=0.); ap.add_argument('--dh',type=float,default=0.); ap.add_argument('--centralizar',action='store_true'); ap.add_argument('--espelhado',action='store_true'); ap.add_argument('--dorso'); ap.add_argument('--nome', help='nome do objeto no 3MF (padrao: nome do arquivo STL)'); a=ap.parse_args()
 cad=trimesh.load(a.stl); cad.merge_vertices()
 z=zipfile.ZipFile(a.modelo)
 ARQ='3D/Objects/object_1.model'
@@ -73,7 +73,7 @@ nt=' '.join(comp.group(1).split()[:9]+['%.8g'%v for v in novo_off])
 mont=mont.replace(comp.group(0),comp.group(0).replace(comp.group(1),nt),1)
 if a.centralizar:
     mont=re.sub(r'(<item objectid="2"[^>]*transform=")([^"]+)(")',lambda m: m.group(1)+' '.join(m.group(2).split()[:9]+['128','128','0'])+m.group(3),mont,1)
-nome=a.stl.replace('\\','/').split('/')[-1]
+nome=a.nome or a.stl.replace('\\','/').split('/')[-1]
 p1=re.search(r'<part id="1" subtype="normal_part".*?</part>',cfg,re.S).group()
 p1n=re.sub(r'(<metadata key="(?:name|source_file)" value=")[^"]*(")',lambda m:m.group(1)+nome+m.group(2),p1)
 p1n=re.sub(r'<mesh_stat face_count="\d+"',f'<mesh_stat face_count="{len(F)}"',p1n)

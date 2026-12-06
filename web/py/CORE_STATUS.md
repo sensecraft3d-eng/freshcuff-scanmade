@@ -35,6 +35,12 @@ relative to `work_dir`. `progress` is an optional callable receiving a short Eng
 Re-running is allowed: prepare() with the same file re-uses the loaded mesh; analyze()/build() write to new
 sub-folders (`analysis_NN/`, `build_NN/`) and overwrite only `preview.glb`, `analysis.glb`, `result.glb`,
 `analysis.json`, `build.json`, `fc_state.json`.
+A new preparation or analysis first withdraws the earlier records: `build.json` and `analysis.json` are moved next to
+the files they list (`build_NN/build.json`, `analysis_NN/analysis.json`; else `build.withdrawn_N.json`) and a short
+record `{"status": "withdrawn", "previous": ...}` takes their place until the new result is written. The archived record no
+longer names the 3D views in the folder root (`analysis.glb`, `result.glb`): later runs overwrite them. This happens
+even when `fc_state.json` is missing. A folder written
+by another version (no file hashes in `fc_state.json`, or files that do not match them) is prepared again from the scan.
 
 ### prepare(scan_path, work_dir, opts) → dict
 `opts`: `mm_per_unit` (float|None), `side` ('auto'|'left'|'right'), `tape_cm` (float|None), `lang` ('en'|'pt'),

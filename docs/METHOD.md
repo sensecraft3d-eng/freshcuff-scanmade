@@ -190,6 +190,8 @@ If the chosen placement uses more than 0.4 mm of the 0.5 mm skin allowance under
 
 ## 6. Personal dorsal profile
 
+This section describes a **full scan**. With a partial scan on the scan board, only the spring face moves (by up to 6 mm, fading out from 14 to 32 mm off the centre); the frame side of the slit stays as in the standard size, so the slit grows instead of keeping 2.1 mm. See [PARTIAL_SCANS.md](PARTIAL_SCANS.md#what-the-custom-cuff-is-in-this-mode).
+
 The standard spring face follows an average back of the hand. That shape came from 63 public hand scans in the CeTI-Age dataset. A custom cuff lowers the spring face to follow **your** back of the hand:
 
 1. In the chosen placement, the app measures the vertical **gap between the back of the hand and the spring face**. It does this every 0.5 mm across the central ±26 mm and keeps, at each point, the **smallest gap over the five sections** (the closest section).
@@ -234,7 +236,7 @@ Every generated solid is measured, and any failed check stops the build. No file
 | Spring leaf thickness | ≥ 0.85 mm everywhere | Thinner leaves become fragile in PETG |
 | Side gap of the spring slot | ≥ 0.6 mm | The leaf must stay free of the frame at its sides |
 | Shoulder wall (outer wall over the slot, toward the sides) | ≥ 7.2 mm | Keeps the frame strong around the spring slot |
-| Spring slot height | 1.95–2.25 mm | Sets the spring travel (nominal 2.1 mm) |
+| Spring slot height | 1.95–2.25 mm (full scan). On the scan board: at the centre from 1.95 mm up to 2.25 mm plus the lowering limit of the profile (6 mm); along the moving spring the slit may only grow, by at most that limit, compared with the standard size, and stays unchanged outside | Sets the spring travel (nominal 2.1 mm). On the board the nominal value is what the checks use; the physical slit grows along the spring, see [PARTIAL_SCANS.md](PARTIAL_SCANS.md#what-the-custom-cuff-is-in-this-mode) |
 | Fastener region | Untouched (zero displacement; variant check ≤ 0.1 mm³ difference from size 4) | The latch plate and accessories must fit exactly as on standard cuffs |
 | Overall size | Largest dimension ≤ 160 mm | Sanity limit: catches a runaway deformation |
 

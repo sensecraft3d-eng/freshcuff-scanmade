@@ -225,7 +225,7 @@ def ready(artec_work):
 def test_m1_lock_failure_returns_no_manufacturing_file(ready, monkeypatch):
     import gerador_web as GW
     real = GW.trava
-    monkeypatch.setattr(GW, 'trava', lambda r: real(r) + ['G04'])
+    monkeypatch.setattr(GW, 'trava', lambda r, *a, **k: real(r, *a, **k) + ['G04'])
     b = A.build(ready, GRID, DATA)
     assert b['status'] == 'stopped' and b['locks']['failures'] and b['verification'] is None
     assert set(b['files']) <= {'report_json', 'report_html'} and not b['hashes']

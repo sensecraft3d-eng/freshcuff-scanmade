@@ -16,3 +16,7 @@
 *.woff2    binary
 *.png      binary
 *.npz      binary
+
+# The Pyodide runtime files are listed in web/manifesto.json by their bytes: never convert their line endings.
+web/pyodide/*.js   -text
+web/pyodide/*.mjs  -text
