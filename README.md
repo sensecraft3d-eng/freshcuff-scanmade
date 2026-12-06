@@ -16,27 +16,27 @@
 - **Several heads.** The cuff holds one head at a time: a soft brush, a comb, a sponge basket, or the person's own hairbrush in the universal head. The same person changes the head with one hand, at a wall station. Each person has their own cuff and their own heads.
 - **A scan is optional.** FreshCuff comes in seven standard sizes, with printable sizing rings, on [MakerWorld](https://makerworld.com/en/models/3595433). No scan is needed for those. A scan only shapes the cuff closer to the back of one hand.
 
-FreshCuff ScanMade, this repository, is the scan part. It is SenseCraft's entry in MakerWorld's *Make for Good* accessibility contest.
+FreshCuff is my entry for the FreshStart brief of MakerWorld's *Make for Good* accessibility contest. FreshCuff ScanMade, this repository, is its scan part.
 
 ## Choose your path
 
 | What you have | What to do | What you get |
 |---|---|---|
 | **No scan** | Print the sizing rings from [MakerWorld](https://makerworld.com/en/models/3595433) and pick the ring that fits | A standard cuff, size 1 to 7 |
-| **A scan of the whole hand**, as one closed mesh (handheld scanner, or a phone app that gives a closed mesh) | Open the [web app](https://sensecraft3d-eng.github.io/freshcuff-scanmade/) and load the scan. Nothing to install. [How to scan](docs/SCANNING.md) | A check against all seven sizes. A custom cuff if the hand is in the custom range |
-| **Only a phone scan of the back of the hand** | Print the [scan board](cad/scan_board/README.md), scan the hand on it, and run the command line. [Guide](docs/PARTIAL_SCANS.md) | A custom cuff in the custom range. The sizing rings give the size; the scan shapes the spring |
+| **A scan of the whole hand**, as one closed mesh (handheld scanner, or a phone app that gives a closed mesh) | Open the [web app](https://sensecraft3d-eng.github.io/freshcuff-scanmade/) and load the scan. Nothing to install. [How to scan](docs/SCANNING.md) | A check against all seven sizes. A custom cuff only if every check passes and the cuff opening is in the custom range. For a custom cuff you also need one tape measurement |
+| **Only a phone scan of the back of the hand** | Print the [scan board](cad/scan_board/README.md), scan the hand on it, and run the command line. [Guide](docs/PARTIAL_SCANS.md) | A custom cuff only if every check passes and the size you tried is in the custom range. You also need the sizing rings and two caliper measurements of the hand. The sizing rings give the size; the scan shapes the spring |
 
-The custom range is narrow for now: an opening width of 80–84 mm, which is size 4. For every other hand, and whenever a check fails, the answer is a standard size.
+The custom range is narrow for now: a cuff opening 80–84 mm wide, which is size 4. (This is the width of the cuff opening, not a measurement of the hand.) For every other hand, and whenever a check fails, the answer is a standard size, found with the sizing rings.
 
 <p align="center">
   <img src="docs/img/05-scan-board.png" width="60%" alt="The printed scan board for the right hand: a flat plate with four coded square markers, a black bar, and a cradle where the palm rests">
 </p>
-<p align="center"><em>The printed scan board, drawn from the print files. The hand rests in the cradle while a phone takes the photos.</em></p>
+<p align="center"><em>Drawing of the right-hand scan board, made from the print files. This is the board I printed and used: the hand rests in the cradle while a phone takes the photos. The left-hand board has been checked only with computer-generated scans.</em></p>
 
 > [!WARNING]
 > **Experimental. Worn by one person so far: me, the designer.**
 > - **Custom cuffs from a full scan** have been checked **in CAD only** (geometry against the scan). Nobody has worn one yet.
-> - **Custom cuffs from a phone scan on the scan board** ([partial scans](docs/PARTIAL_SCANS.md)) have been tried on one hand only, my right hand: five versions from one scan while the spring was tuned. I judged the fit by feel. Nobody else has worn a custom cuff from this app, and it has not been tried by a person with a weak grip.
+> - **Custom cuffs from a phone scan on the scan board** ([partial scans](docs/PARTIAL_SCANS.md)) have been tried on one hand only, my right hand: five versions from one scan while the spring was tuned. I judged fit, grip and how well they stayed on by feel. I have no wear-test results from anyone else.
 > - **My own lab scan could not be used.** My right hand was scanned at IPELab (UFG) with an EinScan Rigil, free of charge. The files came as two separate meshes, back and palm, and the app needs one closed mesh. That is why the phone-scan mode exists. Details in [docs/VALIDATION.md](docs/VALIDATION.md).
 > - **FreshCuff is not a medical device.** Always dry-fit first, stop if anything hurts or feels too tight, and check the skin after use. If you have fragile skin, poor sensation or circulation problems, ask a clinician (for example an occupational therapist) before using it.
 > - If you have a hand scan and try the app, **your feedback is very welcome**. See [Feedback](#feedback).
@@ -167,7 +167,7 @@ Full checklist, other Bambu Lab printers and checks before handing the cuff over
 | Latch plate | The plate under the cuff that holds the head |
 | Wall station | The holder on the wall where a head waits. The person slides the cuff in to take the head, and pushes the head back in to leave it |
 | Sizing rings | Seven quick-to-print rings used to find the standard size |
-| Spring | The flexible leaf of the cuff that rests on the back of the hand. A custom cuff changes only this part |
+| Spring | The flexible leaf of the cuff that rests on the back of the hand. A custom cuff reshapes it; in scan board mode it is the only part that changes |
 | Band | The 26 mm strip of the hand, just behind the knuckles, where the cuff sits |
 | Scan board | The printed plate the hand rests on during a phone scan. It gives the scale and the position of the hand |
 | Full scan / partial scan | A closed mesh of the whole hand / a phone scan of only the back of the hand |
