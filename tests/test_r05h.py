@@ -304,3 +304,41 @@ def test_json_report_says_whose_counts_and_units_they_are(built):
     _, b, work = built
     rep = json.loads((Path(work) / b['files']['report_json']).read_text(encoding='utf-8'))
     assert 'rebuilt hand solid' in rep['scan']['faces_units_of']
+
+
+# ------------------------------------------------------------------------------- re-using an output folder (R05r)
+def test_a_folder_from_another_version_is_prepared_again(tmp_path, scene):
+    # a state written by an earlier version has no file hashes: prepare() must read the scan again, not re-use it
+    work = tmp_path / 'w'
+    A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True))
+    sp = work / 'fc_state.json'
+    st = json.loads(sp.read_text(encoding='utf-8'))
+    st.pop('files_sha256')
+    sp.write_text(json.dumps(st), encoding='utf-8')
+    A.release()
+    p = A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True))
+    assert p['status'] == 'ok'
+    assert json.loads(sp.read_text(encoding='utf-8')).get('files_sha256')
+    a = A.analyze(str(work), {})
+    assert a['status'] == 'custom_ready', _codes(a)
+    A.release(work)
+
+
+def test_a_withdrawn_build_is_not_left_as_the_current_record(tmp_path, scene, repo):
+    work = tmp_path / 'w'
+    A.prepare(str(scene), str(work), dict(OPTS, hand_seated=True))
+    A.analyze(str(work), {})
+    b = A.build(str(work), str(repo / 'web' / 'grade'), str(repo / 'web' / 'dados'))
+    assert b['status'] == 'cuff_ready'
+    first = json.loads((work / 'build.json').read_text(encoding='utf-8'))
+    A.prepare(str(scene), str(work), dict(OPTS))                     # same folder, no confirmation
+    a = A.analyze(str(work), {})
+    assert a['status'] != 'custom_ready'
+    rec = json.loads((work / 'build.json').read_text(encoding='utf-8'))
+    assert rec['status'] == 'withdrawn' and rec['files'] == {}
+    kept = json.loads((work / rec['previous']).read_text(encoding='utf-8'))
+    assert kept == first and rec['previous'].startswith('build_')     # kept as history, next to its files
+    for f in first['files'].values():
+        assert (work / f).is_file()                                  # nothing deleted
+    assert json.loads((work / 'analysis.json').read_text(encoding='utf-8'))['status'] == a['status']
+    A.release(work)

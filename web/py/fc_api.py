@@ -75,6 +75,40 @@ def _save_state(work, st):
     _state_path(work).write_text(json.dumps(_clean(st), indent=1), encoding='utf8')
 
 
+def _withdraw_record(work, name, sub=None):
+    """The top-level record (``build.json`` / ``analysis.json``) of a withdrawn analysis or build no longer describes
+    the current state.  It is moved next to the files it lists (``build_NN/build.json``; else ``<name>.withdrawn_N.json``),
+    kept as history, and a short ``withdrawn`` record takes its place.  Nothing is deleted."""
+    p = Path(work) / name
+    if not p.is_file():
+        return
+    try:
+        old = json.loads(p.read_text(encoding='utf8'))
+    except Exception:
+        old = None
+    if isinstance(old, dict) and old.get('status') == 'withdrawn':
+        return
+    subs = {Path(v).parts[0] for v in ((old or {}).get('files') or {}).values()
+            if isinstance(v, str) and len(Path(v).parts) > 1} if isinstance(old, dict) else set()
+    if sub:
+        subs = {sub}
+    dest = Path(work) / next(iter(subs)) / name if len(subs) == 1 else None
+    if dest is None or not dest.parent.is_dir() or dest.exists():
+        i = 1
+        while (Path(work) / ('%s.withdrawn_%d.json' % (p.stem, i))).exists():
+            i += 1
+        dest = Path(work) / ('%s.withdrawn_%d.json' % (p.stem, i))
+    p.rename(dest)
+    p.write_text(json.dumps({'api': API_VERSION, 'status': 'withdrawn', 'files': {},
+                             'previous': dest.relative_to(work).as_posix()}, indent=1), encoding='utf8')
+
+
+def _withdraw_records(work, st):
+    """st: the state as it was before the withdrawal (it names the sub-folders of the analysis and the build)."""
+    _withdraw_record(work, 'build.json', ((st or {}).get('build') or {}).get('dir'))
+    _withdraw_record(work, 'analysis.json', ((st or {}).get('analysis') or {}).get('dir'))
+
+
 def _session(work):
     key = str(Path(work).resolve())
     ses = _CACHE.get(key)
@@ -469,11 +503,13 @@ def prepare(scan_path, work_dir, opts=None, progress=None):
     msgs = Messages(lang)
     out = {'api': API_VERSION, 'status': 'refused', 'scan': None, 'landmarks': None, 'preview_glb': None, 'frame': None, 'messages': msgs}
     st = _load_state(work)
+    st_before = json.loads(json.dumps(st)) if st else None
     if st:      # Whatever happens next, a new preparation withdraws the earlier one and any cuff it released: neither
         st.pop('analysis', None)        # analyze() nor build() may run on a previous scan, mode or set of measures
         st['prepared'] = False
         st['gen'] = int(st.get('gen', 0)) + 1       # ... and an analysis or a build still running on the earlier
         _save_state(work, st)                       # one finds, when it ends, that it was overtaken (see _current)
+        _withdraw_records(work, st_before)          # and the records on disk no longer say otherwise
     gen0 = int((st or {}).get('gen', 1))
     scan_path = Path(scan_path)
     mb = scan_path.stat().st_size / 1e6
@@ -488,7 +524,8 @@ def prepare(scan_path, work_dir, opts=None, progress=None):
     partial = bool(opts.get('partial'))
     pkey = json.dumps([opts.get(k) for k in PARTIAL_KEYS] + [_companions_sha(scan_path)]) if partial else None
     if not (st and ses is not None and st.get('scan_sha256') == sha and st.get('mm_per_unit_opt') == mmpu
-            and st.get('partial_key') == pkey and (not partial or _partial_current(st.get('partial')))):
+            and st.get('partial_key') == pkey and (not partial or _partial_current(st.get('partial')))
+            and _files_match(work, st)):    # a folder written by another version (or altered) is prepared again
         say(tr('prog_read', lang))
         load_path, load_mmpu, prep = scan_path, mmpu, None
         if partial:                 # back-of-hand scan on a table -> closed solid (see fc_partial)
@@ -647,10 +684,12 @@ def analyze(work_dir, overrides=None, progress=None):
         return _clean(out)
     # First of all, withdraw the earlier analysis on disk: whatever fails or is interrupted below, no build can run
     # on it.  The generation says, at the end, whether this analysis is still the current one.
+    st_before = json.loads(json.dumps(st))
     st.pop('analysis', None)
     st.pop('build', None)
     st['gen'] = gen0 = int(st.get('gen', 0)) + 1
     _save_state(work, st)
+    _withdraw_records(work, st_before)
     merged = dict(st.get('opts') or {})                     # what prepare() was given (side, tape, lang)
     merged.update(st.get('overrides') or {})                # then the overrides already applied in this session
     merged.update({k: v for k, v in (overrides or {}).items() if k in OVERRIDE_KEYS})

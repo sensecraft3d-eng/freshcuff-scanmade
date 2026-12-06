@@ -44,10 +44,10 @@ It comes in **seven standard sizes**, with printable **sizing rings** to find yo
 
 ```mermaid
 flowchart TD
-    A[Measure around the knuckles,<br/>print the sizing rings;<br/>partial scan: also a caliper,<br/>see PARTIAL_SCANS] --> B{Do you have a<br/>3D scan of the hand?}
+    A[Print the sizing rings<br/>a tape around the knuckles<br/>gives a starting size] --> B{Do you have a<br/>3D scan of the hand?}
     B -->|no| S[Print the standard size<br/>the rings suggest]
-    B -->|full scan| C[Run FreshCuff ScanMade<br/>in your browser]
-    B -->|back of the hand only,<br/>phone scan| P[Command line, partial mode<br/>see PARTIAL_SCANS]
+    B -->|full scan| C[Tape around the knuckles,<br/>then FreshCuff ScanMade<br/>in your browser]
+    B -->|back of the hand only,<br/>phone scan| P[Caliper and the size<br/>that fits in the rings,<br/>then the command line,<br/>partial mode, see PARTIAL_SCANS]
     C --> D{Custom range<br/>and all checks pass?}
     P --> D
     D -->|no| S
