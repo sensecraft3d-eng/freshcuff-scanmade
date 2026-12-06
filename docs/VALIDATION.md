@@ -89,7 +89,7 @@ Current suite: 45 fast tests and 39 slow tests (including the full sample-hand p
 
 | Not yet verified | Why it matters |
 |---|---|
-| **A real person wearing a custom cuff** | This is the main open question. Everything above is geometry. |
+| **A real person wearing a custom cuff from a full scan**, and anyone other than me wearing any custom cuff | This is the main open question. Custom cuffs from the scan board have been tried on one hand only, mine (five versions from one scan, see the change log below). Nothing about them was measured: fit, grip and retention are my impression. |
 | Skin tolerance (0.5 mm) and preload (0.2 mm) | Both are assumptions. They may be too tight or too loose for real skin. |
 | Spring force and deflection | The 2.1 mm travel is a free gap, not a force model |
 | Retention while brushing, wet use | Not modelled at all |
@@ -140,6 +140,6 @@ Reports of refusals, wrong landmarks and confusing messages are just as useful a
 
 | Date | Version | Result |
 |---|---|---|
-| Not yet publicly released | release candidate | CAD and software checks above. No wearer yet. |
+| Before December 2026 | release candidate | CAD and software checks above. No wearer yet (before the scan board trials below). |
 | December 2026 | partial scans and scan board | Five custom cuffs from one board scan of my right hand tried on that hand while the spring was tuned; the version I preferred sets the current spring settings. Not measured; no other hand. |
 | | | *(my own hand: pending scan files)* |

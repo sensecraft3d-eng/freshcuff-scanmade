@@ -48,7 +48,7 @@ flowchart TD
     B -->|no| S[Print the standard size<br/>the rings suggest]
     B -->|full scan| C[Run FreshCuff ScanMade<br/>in your browser]
     B -->|back of the hand only,<br/>phone scan| P[Command line, partial mode<br/>see PARTIAL_SCANS]
-    C --> D{Custom range?}
+    C --> D{Custom range<br/>and all checks pass?}
     P --> D
     D -->|no| S
     D -->|yes| E[Custom cuff files<br/>+ fit report]

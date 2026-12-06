@@ -25,6 +25,13 @@ The scan is processed by the page in your browser, exactly as on the online site
 - **macOS.** The first time, Gatekeeper may refuse to open a downloaded `.command` file. Right-click it, choose *Open*, then *Open* again. If it says it is not executable, open Terminal and run `bash ` followed by the path of the file (you can drag the file into the Terminal window).
 - **Linux.** If double-clicking opens a text editor, run it from a terminal, or mark it as executable (`chmod +x launchers/freshcuff-scanmade-linux.sh`).
 
+## Updating an older git clone on Windows
+
+If you cloned the repository with git on Windows before December 2026 and then updated it with `git pull`, git may
+have kept Windows line endings in the files under `web/pyodide/`. The app then stops at start with an integrity error
+(the page checks every file against `web/manifesto.json`). Use a fresh copy: **Code → Download ZIP** and unzip it into
+a new folder, or clone the repository again into a new folder.
+
 ## Advanced
 
 All launchers call `start_local.py`:
