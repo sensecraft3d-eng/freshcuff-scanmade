@@ -1,11 +1,15 @@
 # Partial scans: the back of the hand, scanned with a phone
 
+**Doing it for the first time?** Follow the step-by-step guide, [HOME_SCAN.md](HOME_SCAN.md). This page explains the
+method and every check.
+
 Most people cannot scan a whole hand. A phone photogrammetry app gives a usable scan of the **back of a hand resting
 palm-down on a table**, and nothing of the palm. The normal pipeline refuses such a scan (open surface). Partial mode
 turns it into a closed solid that the normal pipeline can read, and says what was measured and what was assumed.
 
-Experimental. The standard sizes are the product; this mode only reshapes the spring face of the cuff to the back of
-one hand. Five cuffs made this way were compared on one hand, its owner's (see "Evidence so far"); how much it
+Experimental. The standard sizes are the product; this mode only reshapes the cuff over the back of one hand: on the
+board only the spring face moves; with a ruler the spring face and the slot behind it move together, as for a full
+scan (see "What the custom cuff is, in this mode"). Five cuffs made this way were compared on one hand, its owner's (see "Evidence so far"); how much it
 improves grip or retention has not been measured, and it has not been tried on anyone else.
 
 ## Who decides what
@@ -31,9 +35,15 @@ Tape table, caliper width and the rebuilt shape each suggest a size. They are sh
 | Without the board: a flat **coloured** rectangle of known size next to the hand (`--ref-mm LENGTH WIDTH`): a plastic ruler, a card | The scan file has no scale |
 | Without the board, optional: a light-coloured block of known height (`--ref-height-mm`) | Second scale check |
 
+Run the commands on this page inside the private Python environment (`.venv`) described in step 8 of
+[HOME_SCAN.md](HOME_SCAN.md).
+
 ```
-python fc_cli.py scan.obj --out out/hand --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
+python fc_cli.py scan.obj --out out/attempt1 --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
 ```
+
+Use a new output folder for every attempt, and use only the files listed by a run that ends in `BUILD  status: cuff_ready`
+(see steps 8 and 9 of [HOME_SCAN.md](HOME_SCAN.md)).
 
 ## The scan board (`--board`)
 
@@ -54,7 +64,7 @@ right board has been printed and used; the left board has not been printed yet.
 | Thumb peg (loose) | Keeps the thumb open. Not read |
 
 ```
-python fc_cli.py scan.obj --out out/hand --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
+python fc_cli.py scan.obj --out out/attempt1 --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
 ```
 
 `--hand-seated` is your confirmation that, during the scan, the blade of the board was pressed into the gap between
@@ -92,7 +102,8 @@ before the hand is read. The cradle is the size-4 cuff: the board exists for siz
    A flat patch of a full hand scan is refused.
 2. **Scale.** With the board: from the four markers (see "The scan board"). With a ruler: the reference is found as a saturated patch at table level and grown to everything that differs from
    the table colour. Photogrammetry blurs the border of flat objects by a few millimetres, on length and width
-   alike, so the scale comes from **length minus width**. Two rectangles of the declared proportions that give
+   alike, so for a reference at least 3 times as long as it is wide the scale comes from **length minus width**;
+   for a shorter one it comes from its area. Two rectangles of the declared proportions that give
    different scales are refused as ambiguous. Without a reference the caliper width sets the scale; nothing then
    checks it, and no custom cuff file is released. A scale typed by hand is a value to check, not a check.
 3. **Hand.** Height field above the table. The outline is where the height falls to half of the height nearby.
@@ -163,10 +174,13 @@ has no meaningful circumference.
 
 - **Opening width = the opening of the size you tried.** Side clearance cannot be measured without the palm, so
   nothing from the scan chooses the width.
-- **The scan shapes only the spring face** over the back of the hand, the part that was measured.
+- **The scanned back of the hand sets the shape of the spring face**, the part that was measured.
 - **On the board, only the spring moves.** Its face goes down to follow the back of the hand (up to 6 mm, fading out
   from 14 to 32 mm off the centre, resting 0.8 mm above the open hand as a target); the frame side of the slit and the
   outer shell stay as in the standard size, so the slit grows and the spring keeps room to rise when the hand closes.
+- **With a ruler (no board), the spring face and the slit behind it move together**, as for a full scan, so the spring
+  travel stays the same; the outer shell stays as in the standard size, so the frame above the slit gets thicker where
+  the spring goes down (by up to 3 mm).
 - Figures about the sides and the palm in the result (side clearance, palm compression, circumference) are computed
   on the rebuilt palm and are labelled as estimates.
 

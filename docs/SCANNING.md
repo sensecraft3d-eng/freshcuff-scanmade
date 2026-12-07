@@ -2,7 +2,7 @@
 
 The app needs a 3D scan of the hand that will wear the cuff. It looks closely at one region: a 26 mm band just behind the knuckles, plus enough of the hand around it to find the knuckles and the thumb. This guide explains how to get a scan that works.
 
-This guide is for a **full scan** of the whole hand (the browser app). A phone scan of only the back of the hand, resting on a table or on the scan board, is a different capture: see [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
+This guide is for a **full scan** of the whole hand (the browser app). A phone scan of only the back of the hand, resting on a table or on the scan board, is a different capture: see the step-by-step guide [HOME_SCAN.md](HOME_SCAN.md) and the details in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 
 **You do not need a scanner to use FreshCuff.** The seven standard sizes and the printed sizing rings on [MakerWorld](https://makerworld.com/en/models/3595433) work without one. A scan adds a size comparison and, for hands in the custom range, a cuff shaped to the back of the hand.
 
@@ -68,7 +68,7 @@ Export options and plans change. Check before you scan that the app can export o
 
 Handheld structured-light scanners give the best results. Any of them works if it can export a mesh in millimetres:
 
-- **Shining 3D EinScan** (my own hand is being scanned by a professional service with an EinScan Rigil)
+- **Shining 3D EinScan** (my right hand was scanned with an EinScan Rigil at IPELab, UFG; the files came as two separate meshes, back and palm, so I could not use them here, see [VALIDATION.md](VALIDATION.md))
 - **Revopoint** (POP, MINI, INSPIRE, RANGE, MIRACO and others)
 - **Creality** (CR-Scan series)
 - **Bambu Lab S1**

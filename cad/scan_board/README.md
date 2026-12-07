@@ -7,15 +7,22 @@ of the fingers and which hand; the bar checks the scan; the cradle (the lower pa
 **Licence:** CC BY-NC-SA 4.0, like the rest of `cad/` (see [`../../LICENSE-CAD.md`](../../LICENSE-CAD.md)). The
 markers use codes of the AprilTag 36h11 family (see [`../../NOTICE.md`](../../NOTICE.md)).
 
+**Scanning for the first time?** The step-by-step guide, from printing the board to the cuff file, is
+[`docs/HOME_SCAN.md`](../../docs/HOME_SCAN.md).
+
 ## Files
+
+To download a file, open it on GitHub and click **Download raw file**.
 
 | File | What | Colour |
 | --- | --- | --- |
-| `scan_board_right_base.stl` | Plate, cradle and blade, right hand (markers 0-3) | light (white) |
-| `scan_board_right_inlay.stl` | Markers, bar, knuckle mark and texture dots, right hand, 0.6 mm inlaid in the top | black |
-| `scan_board_left_base.stl` | The same for the left hand (markers 4-7) | light (white) |
-| `scan_board_left_inlay.stl` | | black |
-| `scan_board_thumb_peg.stl` | Loose peg that keeps the thumb open; it fits either board | light |
+| [`scan_board_right_P1S_two_colours.3mf`](scan_board_right_P1S_two_colours.3mf) | Ready Bambu Studio project, right hand: board, markers as a part of it, thumb peg. Bambu Lab P1S, Generic PLA, filament 1 white, filament 2 black | white and black |
+| [`scan_board_left_P1S_two_colours.3mf`](scan_board_left_P1S_two_colours.3mf) | The same for the left hand | white and black |
+| [`scan_board_right_base.stl`](scan_board_right_base.stl) | Plate, cradle and blade, right hand (markers 0-3) | light (white) |
+| [`scan_board_right_inlay.stl`](scan_board_right_inlay.stl) | Markers, bar, knuckle mark and texture dots, right hand, 0.6 mm inlaid in the top | black |
+| [`scan_board_left_base.stl`](scan_board_left_base.stl) | The same for the left hand (markers 4-7) | light (white) |
+| [`scan_board_left_inlay.stl`](scan_board_left_inlay.stl) | | black |
+| [`scan_board_thumb_peg.stl`](scan_board_thumb_peg.stl) | Loose peg that keeps the thumb open; it fits either board | light |
 
 The base and the inlay of one board share the same coordinates: load both into one project as two parts of one
 object and give each its colour. The board is 236 x 200 mm; the plate is 3.0 mm thick, the side tabs of the cradle rise
@@ -26,11 +33,20 @@ read.
 
 ## Printing
 
+The easiest way is to open the `.3mf` project for your hand in Bambu Studio, map filament 1 to white PLA and filament 2
+to black PLA, and slice. Each project has two objects, the board (with the black markers as a part of it) and the
+thumb peg, and together they take 236 x 222 mm of the plate before any brim; on a smaller plate, print the peg on its
+own and check that the board clears any excluded area of the plate. The projects use the stock Bambu Lab P1S printer
+profile and Generic PLA; choose your own printer in Bambu Studio if you have another one. The brim setting is Auto, as
+in the project of the board I printed. Both projects slice to 3 h 22 min and 115 g in Bambu Studio, with 4 filament
+changes; for the right board I printed, with my own printer profile, the estimate was the same. The left board has not
+been printed yet.
+
 What was used for the right board that has been printed and scanned:
 
 - Bambu Lab P1S, 0.4 mm nozzle, 0.20 mm layers, textured PEI plate.
 - PLA, white for the base and black for the inlay (two filaments from an AMS).
-- 5 top layers, no brim, no support, no prime tower (4 filament changes).
+- 5 top layers, brim setting Auto, no support, no prime tower (4 filament changes).
 - The slicer estimated about 3 h 20 min and 115 g.
 
 The left board has not been printed yet.
