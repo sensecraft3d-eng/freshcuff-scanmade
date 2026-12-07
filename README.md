@@ -2,7 +2,7 @@
 
 **Turn a 3D scan of your hand into a custom, 3D-printable FreshCuff, right in your browser. Your scan never leaves your computer.**
 
-**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [How to scan your hand](docs/SCANNING.md) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
+**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [How to scan your hand](docs/SCANNING.md) · [Scan at home with a phone](docs/HOME_SCAN.md) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
 
 <p align="center">
   <img src="docs/img/01-landmarks.png" width="32%" alt="The sample hand scan with the detected knuckle line and the band where the cuff sits">
@@ -24,7 +24,7 @@ FreshCuff is my entry for the FreshStart brief of MakerWorld's *Make for Good* a
 |---|---|---|
 | **No scan** | Print the sizing rings from [MakerWorld](https://makerworld.com/en/models/3595433) and pick the ring that fits | A standard cuff, size 1 to 7 |
 | **A scan of the whole hand**, as one closed mesh (handheld scanner, or a phone app that gives a closed mesh) | Open the [web app](https://sensecraft3d-eng.github.io/freshcuff-scanmade/) and load the scan. Nothing to install. [How to scan](docs/SCANNING.md) | A check against all seven sizes. A custom cuff only if every check passes and the cuff opening is in the custom range. For a custom cuff, measure around your palm at the knuckles with your thumb outside the tape, and enter the measurement in centimetres in the app |
-| **Only a phone scan of the back of the hand**, in colour | Use this path if the size 4 sizing ring fits. Print the [scan board](cad/scan_board/README.md), scan the hand on it, and run the command line. [Guide](docs/PARTIAL_SCANS.md) | A custom cuff only if every check passes. You also need the sizing rings and two caliper measurements: the width and the thickness of the hand at the knuckles. The sizing rings give the size; the scan shapes the spring |
+| **Only a phone scan of the back of the hand**, in colour | Use this path if the size 4 sizing ring fits. Print the [scan board](cad/scan_board/README.md), scan the hand on it, and run the command line. [Step-by-step guide](docs/HOME_SCAN.md) | A custom cuff only if every check passes. You also need the sizing rings and two caliper measurements: the width and the thickness of the hand at the knuckles. The sizing rings give the size; the scan shapes the spring |
 
 The custom range is narrow for now: a cuff opening 80–84 mm wide, which is size 4. (This is the width of the cuff opening, not a measurement of the hand.) For every other hand, and whenever a check fails, no custom cuff is made: try the sizing rings, and use a standard cuff only if its ring fits.
 
@@ -102,7 +102,7 @@ The CLI uses the same Python code as the web app and writes the same files: repo
 python fc_cli.py scan.obj --out out/hand --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
 ```
 
-This is partial mode, for a phone scan taken with the hand resting on the printed scan board. You need the board, the size you tried with the sizing rings, and two caliper measurements of the hand. Every step is in [docs/PARTIAL_SCANS.md](docs/PARTIAL_SCANS.md).
+This is partial mode, for a phone scan taken with the hand resting on the printed scan board. You need the board, the size you tried with the sizing rings, and two caliper measurements of the hand. Step by step, from printing the board to the cuff file: [docs/HOME_SCAN.md](docs/HOME_SCAN.md). Every check: [docs/PARTIAL_SCANS.md](docs/PARTIAL_SCANS.md).
 
 ## Scanning your hand
 
@@ -143,6 +143,7 @@ Full checklist, other Bambu Lab printers and checks before handing the cuff over
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | People who will wear a cuff, and their helpers |
 | [docs/MAKER_GUIDE.md](docs/MAKER_GUIDE.md) | Makers: printing, post-processing, assembly, checks before handing over |
 | [docs/SCANNING.md](docs/SCANNING.md) | How to scan a hand for this app |
+| [docs/HOME_SCAN.md](docs/HOME_SCAN.md) | Step by step: scan the back of your hand at home with a phone and the printed scan board |
 | [docs/METHOD.md](docs/METHOD.md) | How the analysis and the cuff generation work |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | What has been verified, what has not, and the validation plan |
 | [cad/README.md](cad/README.md) | CAD sources and how to regenerate the solids |

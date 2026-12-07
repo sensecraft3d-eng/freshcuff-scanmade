@@ -7,10 +7,15 @@ of the fingers and which hand; the bar checks the scan; the cradle (the lower pa
 **Licence:** CC BY-NC-SA 4.0, like the rest of `cad/` (see [`../../LICENSE-CAD.md`](../../LICENSE-CAD.md)). The
 markers use codes of the AprilTag 36h11 family (see [`../../NOTICE.md`](../../NOTICE.md)).
 
+**Scanning for the first time?** The step-by-step guide, from printing the board to the cuff file, is
+[`docs/HOME_SCAN.md`](../../docs/HOME_SCAN.md).
+
 ## Files
 
 | File | What | Colour |
 | --- | --- | --- |
+| `scan_board_right_P1S_two_colours.3mf` | Ready Bambu Studio project, right hand: board, markers as a part of it, thumb peg. Bambu Lab P1S, Generic PLA, filament 1 white, filament 2 black | white and black |
+| `scan_board_left_P1S_two_colours.3mf` | The same for the left hand | white and black |
 | `scan_board_right_base.stl` | Plate, cradle and blade, right hand (markers 0-3) | light (white) |
 | `scan_board_right_inlay.stl` | Markers, bar, knuckle mark and texture dots, right hand, 0.6 mm inlaid in the top | black |
 | `scan_board_left_base.stl` | The same for the left hand (markers 4-7) | light (white) |
@@ -25,6 +30,11 @@ The right and left boards are different prints, not mirror images of each other:
 read.
 
 ## Printing
+
+The easiest way is to open the `.3mf` project for your hand in Bambu Studio, map filament 1 to white PLA and filament 2
+to black PLA, and slice. The projects use the stock Bambu Lab P1S printer profile and Generic PLA; choose your own
+printer in Bambu Studio if you have another one. In Bambu Studio the left project slices to about 3 h 20 min and 115 g, like the
+right board that I printed. The left board has not been printed yet.
 
 What was used for the right board that has been printed and scanned:
 

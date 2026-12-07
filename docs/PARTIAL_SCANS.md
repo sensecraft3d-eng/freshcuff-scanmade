@@ -1,5 +1,8 @@
 # Partial scans: the back of the hand, scanned with a phone
 
+**Doing it for the first time?** Follow the step-by-step guide, [HOME_SCAN.md](HOME_SCAN.md). This page explains the
+method and every check.
+
 Most people cannot scan a whole hand. A phone photogrammetry app gives a usable scan of the **back of a hand resting
 palm-down on a table**, and nothing of the palm. The normal pipeline refuses such a scan (open surface). Partial mode
 turns it into a closed solid that the normal pipeline can read, and says what was measured and what was assumed.
