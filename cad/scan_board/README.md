@@ -35,10 +35,12 @@ read.
 
 The easiest way is to open the `.3mf` project for your hand in Bambu Studio, map filament 1 to white PLA and filament 2
 to black PLA, and slice. Each project has two objects, the board (with the black markers as a part of it) and the
-thumb peg, and together they take 236 x 222 mm of the plate; on a smaller plate, print the peg on its own. The projects
-use the stock Bambu Lab P1S printer profile and Generic PLA; choose your own printer in Bambu Studio if you have
-another one. The brim is left on Auto, as on the board I printed. The left project slices to about 3 h 20 min and
-115 g, like the right board that I printed. The left board has not been printed yet.
+thumb peg, and together they take 236 x 222 mm of the plate before any brim; on a smaller plate, print the peg on its
+own and check that the board clears any excluded area of the plate. The projects use the stock Bambu Lab P1S printer
+profile and Generic PLA; choose your own printer in Bambu Studio if you have another one. The brim setting is Auto, as
+in the project of the board I printed. The left project slices to 3 h 22 min and 115 g. I have not sliced the right
+project file itself yet; it has the same parts as the right board I printed, for which Bambu Studio estimated
+3 h 22 min and 115 g with my own printer profile. The left board has not been printed yet.
 
 What was used for the right board that has been printed and scanned:
 

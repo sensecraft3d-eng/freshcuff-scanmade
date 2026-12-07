@@ -1,6 +1,6 @@
 # FreshCuff ScanMade
 
-**Turn a 3D scan of your hand into a custom, 3D-printable FreshCuff, right in your browser. Your scan never leaves your computer.**
+**Turn a 3D scan of your hand into a custom, 3D-printable FreshCuff, right in your browser. FreshCuff ScanMade never uploads your scan.** (A phone scanning app may process your photos on its own servers before you get the scan file.)
 
 **[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [Full-hand scan](docs/SCANNING.md) · [Scan at home with a phone](docs/HOME_SCAN.md) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
 
@@ -99,10 +99,10 @@ The CLI uses the same Python code as the web app and writes the same files: repo
 ### 4. Phone scan of the back of the hand (command line)
 
 ```bash
-python fc_cli.py scan.obj --out out/hand --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
+python fc_cli.py scan.obj --out out/attempt1 --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
 ```
 
-This is partial mode, for a phone scan taken with the hand resting on the printed scan board. You need the board, the size you tried with the sizing rings, and two caliper measurements of the hand. Step by step, from printing the board to the cuff file: [docs/HOME_SCAN.md](docs/HOME_SCAN.md). Every check: [docs/PARTIAL_SCANS.md](docs/PARTIAL_SCANS.md).
+Use a new output folder for every attempt, and use only the files listed by a run that ends in `BUILD  status: cuff_ready`. This is partial mode, for a phone scan taken with the hand resting on the printed scan board. You need the board, the size you tried with the sizing rings, and two caliper measurements of the hand. Step by step, from printing the board to the cuff file: [docs/HOME_SCAN.md](docs/HOME_SCAN.md). Every check: [docs/PARTIAL_SCANS.md](docs/PARTIAL_SCANS.md).
 
 ## Scanning your hand
 
@@ -203,6 +203,6 @@ To cite this project, use [CITATION.cff](CITATION.cff) (GitHub shows a "Cite thi
 
 The most useful thing you can do is try it and tell me what happened.
 
-- **Fit feedback:** [open a fit report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml). It is a short form: scanner, size, what you saw on a dry fit. You can attach the app's report file (`.json`). **Do not attach your scan** unless you really want to share it publicly.
+- **Fit feedback:** [open a fit report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml). It is a short form: scanner, size, what you saw on a dry fit. Reports are public. The report holds your measurements and, under `scan`, the original name and a hash of your scan file; renaming the `.json` does not change that. Send only your description, or attach a copy of the report from which you have removed what you prefer to keep private. **Do not attach your scan** unless you really want to share it publicly.
 - **Bugs:** [open a bug report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=bug.yml).
 - **Security problems:** see [SECURITY.md](SECURITY.md).

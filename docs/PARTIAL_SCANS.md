@@ -35,8 +35,11 @@ Tape table, caliper width and the rebuilt shape each suggest a size. They are sh
 | Without the board, optional: a light-coloured block of known height (`--ref-height-mm`) | Second scale check |
 
 ```
-python fc_cli.py scan.obj --out out/hand --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
+python fc_cli.py scan.obj --out out/attempt1 --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
 ```
+
+Use a new output folder for every attempt, and use only the files listed by a run that ends in `BUILD  status: cuff_ready`
+(see steps 8 and 9 of [HOME_SCAN.md](HOME_SCAN.md)).
 
 ## The scan board (`--board`)
 
@@ -57,7 +60,7 @@ right board has been printed and used; the left board has not been printed yet.
 | Thumb peg (loose) | Keeps the thumb open. Not read |
 
 ```
-python fc_cli.py scan.obj --out out/hand --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
+python fc_cli.py scan.obj --out out/attempt1 --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
 ```
 
 `--hand-seated` is your confirmation that, during the scan, the blade of the board was pressed into the gap between

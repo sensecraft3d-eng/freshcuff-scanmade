@@ -55,10 +55,17 @@ def _project(side):
         oid = item.get('objectid')
         obj = [o for o in root.find('m:resources', NS) if o.get('id') == oid][0]
         name, parts_cfg = objects_cfg[oid]
+        comps = list(obj.find('m:components', NS))
+        # One component per configured part, no duplicate: a duplicate name would hide a part in the dictionary below.
+        assert sorted(c.get('objectid') for c in comps) == sorted(parts_cfg), (name, [c.get('objectid') for c in comps])
+        assert len({parts_cfg[c.get('objectid')][0] for c in comps}) == len(comps), name
         parts = {}
-        for comp in obj.find('m:components', NS):
+        for comp in comps:
             sub = ET.fromstring(z.read(comp.get('{%s}path' % NS['p']).lstrip('/')))
-            mesh = sub.find('.//m:mesh', NS)
+            # The mesh of the object the component points to, not the first mesh of the file.
+            target = [o for o in sub.find('m:resources', NS) if o.get('id') == comp.get('objectid')]
+            assert len(target) == 1, (name, comp.get('objectid'))
+            mesh = target[0].find('m:mesh', NS)
             v = np.array([[float(x.get(k)) for k in 'xyz'] for x in mesh.find('m:vertices', NS)])
             f = np.array([[int(x.get(k)) for k in ('v1', 'v2', 'v3')] for x in mesh.find('m:triangles', NS)])
             m = trimesh.Trimesh(v, f, process=False)
