@@ -2,7 +2,7 @@
 
 **Turn a 3D scan of your hand into a custom, 3D-printable FreshCuff, right in your browser. FreshCuff ScanMade never uploads your scan.** (A phone scanning app may process your photos on its own servers before you get the scan file.)
 
-**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [Full-hand scan](docs/SCANNING.md) · [Scan at home with a phone](docs/HOME_SCAN.md) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
+**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [Full-hand scan](docs/SCANNING.md) · [Scan at home with a phone](docs/HOME_SCAN.md) ([video](https://youtu.be/_7uAqSdcmOY)) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
 
 <p align="center">
   <img src="docs/img/01-landmarks.png" width="32%" alt="The sample hand scan with the detected knuckle line and the band where the cuff sits">

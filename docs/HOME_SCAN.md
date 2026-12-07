@@ -4,6 +4,8 @@ This is the step-by-step version of [PARTIAL_SCANS.md](PARTIAL_SCANS.md). It exp
 at home with a phone, a printed scan board and a caliper, and how to turn that scan into a custom cuff. The technical
 details and every check are in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 
+**Video guide (5 min 36 s):** the same steps on [YouTube](https://youtu.be/_7uAqSdcmOY).
+
 > **Before you start**
 >
 > - **You do not need a scan to use FreshCuff.** The seven standard sizes, with printed sizing rings, are on
