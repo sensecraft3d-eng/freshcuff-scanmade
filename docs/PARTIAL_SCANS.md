@@ -7,8 +7,9 @@ Most people cannot scan a whole hand. A phone photogrammetry app gives a usable 
 palm-down on a table**, and nothing of the palm. The normal pipeline refuses such a scan (open surface). Partial mode
 turns it into a closed solid that the normal pipeline can read, and says what was measured and what was assumed.
 
-Experimental. The standard sizes are the product; this mode only reshapes the spring face of the cuff to the back of
-one hand. Five cuffs made this way were compared on one hand, its owner's (see "Evidence so far"); how much it
+Experimental. The standard sizes are the product; this mode only reshapes the cuff over the back of one hand: on the
+board only the spring face moves; with a ruler the spring face and the slot behind it move together, as for a full
+scan (see "What the custom cuff is, in this mode"). Five cuffs made this way were compared on one hand, its owner's (see "Evidence so far"); how much it
 improves grip or retention has not been measured, and it has not been tried on anyone else.
 
 ## Who decides what
@@ -177,6 +178,9 @@ has no meaningful circumference.
 - **On the board, only the spring moves.** Its face goes down to follow the back of the hand (up to 6 mm, fading out
   from 14 to 32 mm off the centre, resting 0.8 mm above the open hand as a target); the frame side of the slit and the
   outer shell stay as in the standard size, so the slit grows and the spring keeps room to rise when the hand closes.
+- **With a ruler (no board), the spring face and the slit behind it move together**, as for a full scan, so the spring
+  travel stays the same; the outer shell stays as in the standard size, so the frame above the slit gets thicker where
+  the spring goes down (by up to 3 mm).
 - Figures about the sides and the palm in the result (side clearance, palm compression, circumference) are computed
   on the rebuilt palm and are labelled as estimates.
 

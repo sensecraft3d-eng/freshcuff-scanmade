@@ -18,8 +18,11 @@ details and every check are in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 
 ## What the scan does, and what it does not
 
+This is for the scan board. Without the board, two things differ: see [Without the board](#without-the-board).
+
 - **The sizing ring decides the opening of the cuff.** Nothing measured in the scan changes its width.
-- **The scan shapes only the spring face**, the part of the cuff that rests on the back of the hand.
+- **The scan shapes only the spring face**, the part of the cuff that rests on the back of the hand. The rest of the
+  cuff stays as in the standard size, so the slot behind the spring grows and the spring keeps room to move.
 - **The palm is not scanned.** The program rebuilds it from the height of your hand on the board. Your caliper
   measurements check the scan: the width also fits the rebuilt hand to your real width, and the thickness checks the
   height that was scanned.
@@ -83,7 +86,7 @@ the inlay of one board share the same coordinates, so load both as two parts of 
 
 ## Step 4. Measure your hand with the caliper
 
-Hand open and relaxed, fingers together, in the same pose you will use on the board.
+Hand open and relaxed, fingers together, in the same pose you will use for the scan.
 
 - **Width:** across the knuckles, from the side of the index knuckle to the side of the little-finger knuckle, in mm.
 - **Thickness:** at the knuckles, from the back of the hand to the palm, with the jaws just touching, in mm.
@@ -125,7 +128,8 @@ Write both down.
 1. **Open the model in KIRI Engine and look at it before you export it.** The board, the bar, the four markers and both
    side tabs of the cradle must be there. If the board was cut away, upload the photos again with Auto Object Masking
    off. If something is missing from the photos, scan again.
-2. Tap **Export** and choose the **OBJ** format. KIRI Engine prepares a ZIP and sends you a download link by email.
+2. Tap **Export**, choose the **OBJ** format and check the email address the app will send it to. KIRI Engine
+   prepares a ZIP and sends you a download link by email.
    You can also open the project on the KIRI Engine website on your computer and download it there, which is what I
    did.
 3. Unzip it into one folder on your computer. You get a `.obj`, a `.mtl` and an image file (`.jpg` or `.png`). Keep
@@ -202,7 +206,7 @@ have seen most:
 | Reason | What to do |
 | --- | --- |
 | A side tab of the cradle is not visible | The hand lay on a wall of the cradle, or the photos did not cover the tab. Seat the hand again and take the photos again |
-| Fingers spread | Keep the fingers together, against the blade |
+| Fingers spread | Keep the fingers together (on the board, against the blade) and scan again |
 | Markers not found, or no colour in the scan | Export the OBJ together with its texture image, and keep all four markers in the photos and in the model |
 | Width or thickness out of range | Measure again with the caliper, in the same pose |
 
@@ -214,22 +218,30 @@ If you cannot print the board in two colours, partial mode also works with **one
 colour and known size, such as a coloured plastic ruler or card. A long, narrow reference works best: when it is at
 least three times as long as it is wide, the scale comes from its length minus its width, which cancels the blurred
 border of the photos. Lay it whole and flat next to the hand, on a matte, textured surface, without touching the hand.
-Then:
+Then follow the same steps, with these changes:
 
 - skip steps 2 and 3 (no board to print);
+- in step 4, measure the hand in the same pose as in step 5 below;
 - in step 5, rest the hand on the table, relaxed, palm down, fingers together and thumb opened away from the index
   finger, with the reference beside it;
-- in steps 6 and 7, everything said about the board applies to the reference instead: **the whole back of the hand,
-  the whole reference and the table around them** must be in the photos and in the model, with Auto Object Masking
-  off. Give its
-length and width in mm with `--ref-mm` (replace `210 34.94` with the size of your reference), and leave out `--board`
-and `--hand-seated`:
+- in steps 6 and 7, the markers, the bar and the side tabs are replaced by the reference: check that **the whole back
+  of the hand, up to the wrist, the whole reference and the table around them** are in the photos and in the model,
+  with Auto Object Masking off;
+- in step 8, give the length and width of the reference in mm with `--ref-mm` (replace `210 34.94` with the size of
+  your reference), and leave out `--board` and `--hand-seated`:
 
 ```bash
 python fc_cli.py "my scan/3DModel.obj" --out "out/ruler1" --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
 ```
 
-This way is less reliable: of four real scans on a bare table, one gave a cuff file. See
+Two things differ from the board:
+
+- the palm is rebuilt from your caliper **thickness**, not from a height measured on the board;
+- the spring face and the slot behind it move together, as for a full scan, so the frame above the slot gets thicker
+  where the spring goes down; the outside of the cuff stays as in the standard size.
+
+If the program refuses the scan, scan again with the fingers together and the whole reference in view, into a new
+output folder. This way is less reliable: of four real scans on a bare table, one gave a cuff file. See
 [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 
 ## Your scan and your feedback
