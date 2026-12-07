@@ -68,7 +68,7 @@ Export options and plans change. Check before you scan that the app can export o
 
 Handheld structured-light scanners give the best results. Any of them works if it can export a mesh in millimetres:
 
-- **Shining 3D EinScan** (my own hand is being scanned by a professional service with an EinScan Rigil)
+- **Shining 3D EinScan** (my right hand was scanned with an EinScan Rigil at IPELab, UFG; the files came as two separate meshes, back and palm, so I could not use them here, see [VALIDATION.md](VALIDATION.md))
 - **Revopoint** (POP, MINI, INSPIRE, RANGE, MIRACO and others)
 - **Creality** (CR-Scan series)
 - **Bambu Lab S1**

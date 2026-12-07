@@ -2,7 +2,7 @@
 
 **Turn a 3D scan of your hand into a custom, 3D-printable FreshCuff, right in your browser. Your scan never leaves your computer.**
 
-**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [How to scan your hand](docs/SCANNING.md) · [Scan at home with a phone](docs/HOME_SCAN.md) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
+**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [Full-hand scan](docs/SCANNING.md) · [Scan at home with a phone](docs/HOME_SCAN.md) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
 
 <p align="center">
   <img src="docs/img/01-landmarks.png" width="32%" alt="The sample hand scan with the detected knuckle line and the band where the cuff sits">
@@ -142,7 +142,7 @@ Full checklist, other Bambu Lab printers and checks before handing the cuff over
 |---|---|
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | People who will wear a cuff, and their helpers |
 | [docs/MAKER_GUIDE.md](docs/MAKER_GUIDE.md) | Makers: printing, post-processing, assembly, checks before handing over |
-| [docs/SCANNING.md](docs/SCANNING.md) | How to scan a hand for this app |
+| [docs/SCANNING.md](docs/SCANNING.md) | How to scan the whole hand (full scan, for the browser app) |
 | [docs/HOME_SCAN.md](docs/HOME_SCAN.md) | Step by step: scan the back of your hand at home with a phone and the printed scan board |
 | [docs/METHOD.md](docs/METHOD.md) | How the analysis and the cuff generation work |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | What has been verified, what has not, and the validation plan |

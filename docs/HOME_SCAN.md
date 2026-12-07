@@ -10,23 +10,35 @@ details and every check are in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 >   [MakerWorld](https://makerworld.com/en/models/3595433).
 > - **Custom cuffs from the board exist for size 4 only.** If the size 4 sizing ring is not the one that fits you
 >   snug, print your standard size and stop here.
-> - **Experimental.** I have made custom cuffs this way for one hand only, my right hand. Always dry-fit the cuff,
->   and stop if anything pinches or slips. Not a medical device.
+> - **Experimental.** I have made custom cuffs this way for one hand only, my right hand. Always dry-fit the cuff with
+>   someone to help, and stop if anything pinches or slips. Not a medical device.
 
 <p align="center"><img src="img/05-scan-board.png" width="60%" alt="The printed scan board for the right hand: a flat plate with four coded square markers in the corners, a black bar, texture dots, a cradle where the palm rests and a thin blade that goes between the middle and ring fingers"></p>
 <p align="center"><em>Drawing of the right-hand scan board, made from the print files.</em></p>
+
+## What the scan does, and what it does not
+
+- **The sizing ring decides the opening of the cuff.** Nothing measured in the scan changes its width.
+- **The scan shapes only the spring face**, the part of the cuff that rests on the back of the hand.
+- **The palm is not scanned.** The program rebuilds it from the height of your hand on the board. Your caliper
+  measurements check the scan: the width also fits the rebuilt hand to your real width, and the thickness checks the
+  height that was scanned.
 
 ## What you need
 
 | Item | Notes |
 | --- | --- |
-| A 3D printer that prints **two colours** and has a bed of at least **236 x 200 mm** | The markers on the board are black, inlaid in a white plate. A printer with an AMS or another multi-material unit does it. A one-colour printer cannot print the board: see [Without the board](#without-the-board) |
+| A 3D printer that prints **two colours** | The markers on the board are black, inlaid in a white plate. A printer with an AMS or another multi-material unit does it. A one-colour printer cannot print the board: see [Without the board](#without-the-board) |
+| A build plate with room for the board, **236 x 200 mm** | With the thumb peg beside it, the projects take 236 x 222 mm. I used a Bambu Lab P1S (256 x 256 mm). On a smaller plate, print the peg on its own |
 | White and black **PLA**, about 110 g and 6 g | |
 | The **sizing rings** from [MakerWorld](https://makerworld.com/en/models/3595433) | They tell you whether size 4 fits you |
 | A **caliper** | For the width and the thickness of the hand at the knuckles |
-| A **phone** with a photo-scan app that exports a **textured mesh** | I used **KIRI Engine** (Photo Scan, free plan), on Android and iOS. Other apps may work if they export OBJ with its texture image; I have not tried them |
+| A **phone** with a photo-scan app that exports a **textured mesh** | I used the **Photo Scan** mode of **KIRI Engine** (free plan, with an account), exported as OBJ with a 4K texture. Other apps may work if they export OBJ with its texture image; I have not tried them |
 | **A second person** to take the photos | Strongly recommended. My scan taken with one hand was refused, and the one taken by someone else passed |
-| A **computer** with Python 3.8 or newer | The phone-scan mode runs on the command line only for now |
+| A **computer** with Python 3.8 or newer | The phone-scan mode runs on the command line only for now. I ran these steps with Python 3.13 |
+
+**Privacy.** KIRI Engine processes your photos on its own servers: read its privacy terms before you scan. Once you
+have exported the model, FreshCuff ScanMade works only on your computer and uploads nothing.
 
 ## Step 1. Check your size with the rings
 
@@ -36,23 +48,24 @@ fits you snug.
 ## Step 2. Print the scan board for your hand
 
 The board is not the same for the right and the left hand: a marker printed mirrored does not read. Download the
-project for the hand you will scan:
+project for the hand you will scan. On GitHub, open the file and click **Download raw file**.
 
 | Hand | Bambu Studio project | Status |
 | --- | --- | --- |
-| Right | [`scan_board_right_P1S_two_colours.3mf`](../cad/scan_board/scan_board_right_P1S_two_colours.3mf) | Printed and used for my scans |
+| Right | [`scan_board_right_P1S_two_colours.3mf`](../cad/scan_board/scan_board_right_P1S_two_colours.3mf) | The board I printed and used for my scans. This project has the same parts with the stock P1S profile |
 | Left | [`scan_board_left_P1S_two_colours.3mf`](../cad/scan_board/scan_board_left_P1S_two_colours.3mf) | Made the same way and sliced in Bambu Studio, but not printed yet |
 
-Each project holds the board (white plate, cradle and blade), the markers and bar (black, as a part of the board) and
-the loose thumb peg. It is set up for a Bambu Lab P1S with an AMS and Generic PLA:
+Each project holds two objects: the board (white plate, cradle and blade, with the black markers and bar as a part of
+it) and the loose thumb peg. It uses the stock Bambu Lab P1S profile and Generic PLA:
 
 - filament 1 = **white**, filament 2 = **black**;
 - 0.20 mm layers, 3 walls, 5 top layers, 15% gyroid infill, textured PEI plate;
-- no brim, no support, no prime tower.
+- no support, no prime tower; brim left on Auto, as on the board I printed.
 
 Open it in Bambu Studio, choose your printer if it is not a P1S, map filament 1 to your white PLA and filament 2 to
-your black PLA, and slice. Bambu Studio estimated about **3 h 20 min and 115 g** with 4 filament changes. Before you
-print, look at layer 14 or 15 in the preview: the four markers, the bar and the dots must be black.
+your black PLA, and slice. Before you print, look at layer 14 or 15 in the preview: the four markers, the bar and the
+dots must be black. The board I printed took about 3 h 20 min and 115 g, with 4 filament changes; the left project
+slices to the same.
 
 Another slicer, or another printer? Use the STL files in [`cad/scan_board/`](../cad/scan_board/README.md): the base and
 the inlay of one board share the same coordinates, so load both as two parts of one object and give each its colour.
@@ -70,7 +83,7 @@ Hand open and relaxed, fingers together, in the same pose you will use on the bo
 - **Width:** across the knuckles, from the side of the index knuckle to the side of the little-finger knuckle, in mm.
 - **Thickness:** at the knuckles, from the back of the hand to the palm, with the jaws just touching, in mm.
 
-Write both down. The program uses them to check the scan.
+Write both down.
 
 ## Step 5. Get ready
 
@@ -82,85 +95,102 @@ Write both down. The program uses them to check the scan.
   - fingers together, thumb opened away from the index finger, on the side of the thumb peg;
   - relaxed, without pressing down.
 - Look at the board from above. **All four corner markers, the black bar and both side tabs of the cradle must be in
-  view.** A side tab hidden under the hand means the hand is lying on a wall of the cradle: seat it again.
+  view.** A side tab hidden under the hand usually means the hand is lying on a wall of the cradle: seat it again.
 
 ## Step 6. Take the photos
 
-Your helper takes the photos with the photo-scan mode of the app. **Your hand must not move until the last photo.**
+Your helper takes the photos in the photo-scan mode of the app. **Your hand must not move until the last photo.**
 
 - Go slowly round the hand twice: once low, about the height of the fingertips, and once high, looking down at the
   board.
-- Keep the whole back of the hand, up to the wrist, and the four markers in the photos.
-- My scans used about 150 photos.
+- Keep the whole back of the hand, up to the wrist, the four markers, the bar and both side tabs in the photos.
+- My scans used about 150 photos, the most the free plan of KIRI Engine allowed.
 
-## Step 7. Process and export the scan
+## Step 7. Check and export the scan
 
 1. Let the app process the photos at the highest quality it offers.
-2. Export the model as **OBJ with its texture**. You get a `.obj`, a `.mtl` and an image file (`.jpg` or `.png`). With
+2. **Look at the 3D model before you export it.** The board, the bar, the four markers and both side tabs of the
+   cradle must be there. If the app cut the model down to the hand (object masking, cropping), turn that off or
+   enlarge the crop: the program needs the board.
+3. Export the model as **OBJ with its texture**. You get a `.obj`, a `.mtl` and an image file (`.jpg` or `.png`). With
    KIRI Engine I downloaded them as a ZIP from the KIRI website (Export, then Download).
-3. Unzip the files into one folder on your computer. Keep them together: the program reads the colours from the
+4. Unzip the files into one folder on your computer. Keep them together: the program reads the colours from the
    texture image.
-
-The app processes your photos on its own servers. Read its privacy terms before you use it.
 
 ## Step 8. Run the program
 
 1. Download this repository: **Code → Download ZIP** at the top of the GitHub page, and unzip it.
-2. Open a terminal in that folder and install the libraries once:
+2. Open a terminal **in the unzipped folder**, the one that contains `fc_cli.py`. On Windows, open the folder in File
+   Explorer, type `cmd` in the address bar and press Enter. On macOS, right-click the folder and choose **New Terminal
+   at Folder**.
+3. Install the libraries once:
 
    ```bash
    python -m pip install numpy scipy shapely trimesh matplotlib networkx
    ```
 
-3. Run it, with your own measurements and the path to your scan:
+4. Run it with your own measurements, the path to your scan and **a new output folder for every attempt**:
 
    ```bash
-   python fc_cli.py my_scan/3DModel.obj --out out/my_hand --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
+   python fc_cli.py "my scan/3DModel.obj" --out "out/attempt1" --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
    ```
 
 | Option | What to put |
 | --- | --- |
-| `my_scan/3DModel.obj` | The `.obj` file you exported |
-| `--out out/my_hand` | A folder for the results. It is created if needed |
+| `"my scan/3DModel.obj"` | The `.obj` file you exported. Use quotes if the path has spaces |
+| `--out "out/attempt1"` | A new folder for this attempt's results. Use another name (`attempt2`, ...) for the next attempt, so that you never mix files from two runs |
+| `--partial` | A scan of the back of the hand only |
 | `--board` | You scanned on the scan board |
-| `--hand-seated` | You confirm that the blade was pressed between your middle and ring fingers and the palm lay flat in the cradle. Leave it out if you are not sure, and scan again instead |
+| `--hand-seated` | Your own confirmation that the blade was pressed between your middle and ring fingers and the palm lay flat in the cradle. The program cannot measure this. Leave it out if you are not sure, and scan again instead |
 | `--ring-size 4` | The size that fits you in the sizing rings |
 | `--width-mm` and `--thickness-mm` | Your caliper measurements from step 4 |
 | `--build` | Also make the cuff files, if every check passes |
 
-On Windows, if `python` is not found, try `py` instead. On my computer a run takes under a minute.
+On Windows, if `python` is not found, try `py` instead. In my test a run took about 30 seconds.
 
 ## Step 9. Read the result
 
-The program prints every check and its result. If all of them pass, the last folder named `build_...` inside your
-output folder holds:
+The program prints every check and its result.
 
-- `FreshCuff_Custom_W82.0_R_P1S_PETG.3mf` (or `_L_` for a left hand): a Bambu Studio project, ready to print;
+**If it ends with `BUILD  status: cuff_ready`**, the last lines give the paths of the files made by this run:
+
+- `FreshCuff_Custom_W82.0_R_P1S_PETG.3mf` (or `_L_` for a left hand): a Bambu Studio project;
 - the same cuff as an `.stl`;
 - `report.html`: open it in your browser to see what was measured and what was assumed.
 
-Print the cuff as explained in [Printing your cuff](../README.md#printing-your-cuff): PETG, as placed, without
-rotating it. Then dry-fit it, with the [User guide](USER_GUIDE.md) at hand.
+Use only those paths. `cuff_ready` means that the cuff passed the manufacturing checks and the geometric check
+against the hand rebuilt from your scan. Comfort, grip and wet use are not measured. Open the 3MF in Bambu Studio,
+review it, and print it as explained in [Printing your cuff](../README.md#printing-your-cuff): PETG, as placed,
+without rotating it. Then do the first dry fit with someone to help, with the [User guide](USER_GUIDE.md) at hand.
 
-**If the program refuses the scan, it says why, and no cuff file is made.** The reasons I have seen most:
+**If `cuff_ready` does not appear, there is no custom cuff from this attempt.** The program says why. The reasons I
+have seen most:
 
 | Reason | What to do |
 | --- | --- |
-| A side tab of the cradle is not visible | The hand lay on a wall of the cradle. Seat it again |
+| A side tab of the cradle is not visible | The hand lay on a wall of the cradle, or the photos did not cover the tab. Seat the hand again and take the photos again |
 | Fingers spread | Keep the fingers together, against the blade |
-| Markers not found, or no colour in the scan | Export the OBJ together with its texture image, and keep all four markers in the photos |
+| Markers not found, or no colour in the scan | Export the OBJ together with its texture image, and keep all four markers in the photos and in the model |
 | Width or thickness out of range | Measure again with the caliper, in the same pose |
 
-When a scan is refused, the answer is your standard size from the sizing rings. You can also scan again.
+Then either scan again, into a new output folder, or print your standard size from the sizing rings.
 
 ## Without the board
 
-If you cannot print the board in two colours, partial mode also works with a coloured plastic ruler or a card of known
-size lying next to the hand (`--ref-mm` instead of `--board`). This way is less reliable: of four real scans on a bare
-table, one gave a cuff file. See [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
+If you cannot print the board in two colours, partial mode also works with a flat, coloured plastic ruler or card of
+known size lying next to the hand, on a matte, textured surface. Give its length and width in mm with `--ref-mm`, and
+leave out `--board` and `--hand-seated`:
+
+```bash
+python fc_cli.py "my scan/3DModel.obj" --out "out/ruler1" --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
+```
+
+This way is less reliable: of four real scans on a bare table, one gave a cuff file. See
+[PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 
 ## Your scan and your feedback
 
-Your scan stays on your computer: the program does not upload anything. If you try this, I would like to know how it
-went. Please [open a fit report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
-and attach the `report.json` file if you like. **Do not attach your scan** unless you really want to share it publicly.
+If you try this, I would like to know how it went. Please
+[open a fit report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml).
+Reports are **public**. You can attach the `report.json` file, but it holds your measurements and the name and a hash
+of your scan file. **Do not attach the scan itself** unless you really want to share it publicly.

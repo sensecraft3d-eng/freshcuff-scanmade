@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you! Every report helps validate the custom cuffs, which have **not yet been tested on a real wearer**.
+        Thank you! Every report helps validate the custom cuffs. So far only custom cuffs from the scan board have been worn, on one hand, the designer's; nobody else has worn one yet.
 
-        **Privacy:** GitHub issues are public. Please **do not attach your hand scan** unless you really want to share it publicly. The app's report file (`.json`) is usually enough. Check it before attaching, and rename it if the file name contains your name.
+        **Privacy:** GitHub issues are public. Please **do not attach your hand scan** unless you really want to share it publicly. The app's report file (`.json`) is usually enough. It holds your measurements and the name and a hash of your scan file: check it before attaching, and rename it if the file name contains your name.
         Reports where the app *refused* your scan are just as useful.
 
   - type: dropdown
