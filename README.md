@@ -2,7 +2,7 @@
 
 **Turn a 3D scan of your hand into a custom, 3D-printable FreshCuff, right in your browser. FreshCuff ScanMade never uploads your scan.** (A phone scanning app may process your photos on its own servers before you get the scan file.)
 
-**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [Full-hand scan](docs/SCANNING.md) · [Scan at home with a phone](docs/HOME_SCAN.md) ([video](https://youtu.be/_7uAqSdcmOY)) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
+**[Try it online](https://sensecraft3d-eng.github.io/freshcuff-scanmade/)** · [Full-hand scan](docs/SCANNING.md) · [Scan at home with a phone](https://sensecraft3d-eng.github.io/freshcuff-scanmade/home-scan/) ([video](https://youtu.be/_7uAqSdcmOY)) · [How to print it](#printing-your-cuff) · [How it works](docs/METHOD.md) · [What has been validated](docs/VALIDATION.md) · [Give feedback](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml)
 
 <p align="center">
   <img src="docs/img/01-landmarks.png" width="32%" alt="The sample hand scan with the detected knuckle line and the band where the cuff sits">
@@ -24,7 +24,7 @@ FreshCuff is my entry for the FreshStart brief of MakerWorld's *Make for Good* a
 |---|---|---|
 | **No scan** | Print the sizing rings from [MakerWorld](https://makerworld.com/en/models/3595433) and pick the ring that fits | A standard cuff, size 1 to 7 |
 | **A scan of the whole hand**, as one closed mesh (handheld scanner, or a phone app that gives a closed mesh) | Open the [web app](https://sensecraft3d-eng.github.io/freshcuff-scanmade/) and load the scan. Nothing to install. [How to scan](docs/SCANNING.md) | A check against all seven sizes. A custom cuff only if every check passes and the cuff opening is in the custom range. For a custom cuff, measure around your palm at the knuckles with your thumb outside the tape, and enter the measurement in centimetres in the app |
-| **Only a phone scan of the back of the hand**, in colour | Use this path if the size 4 sizing ring fits. Print the [scan board](cad/scan_board/README.md), scan the hand on it with a free phone app such as KIRI Engine, and run the command line. [Step-by-step guide](docs/HOME_SCAN.md) | A custom cuff only if every check passes. You also need the sizing rings and two caliper measurements: the width and the thickness of the hand at the knuckles. The sizing rings give the size; the scan shapes the spring |
+| **Only a phone scan of the back of the hand**, in colour | Use this path if the size 4 sizing ring fits. Print the [scan board](cad/scan_board/README.md), scan the hand on it with a free phone app such as KIRI Engine, and run the command line. [Step-by-step guide](https://sensecraft3d-eng.github.io/freshcuff-scanmade/home-scan/) | A custom cuff only if every check passes. You also need the sizing rings and two caliper measurements: the width and the thickness of the hand at the knuckles. The sizing rings give the size; the scan shapes the spring |
 
 The custom range is narrow for now: a cuff opening 80–84 mm wide, which is size 4. (This is the width of the cuff opening, not a measurement of the hand.) For every other hand, and whenever a check fails, no custom cuff is made: try the sizing rings, and use a standard cuff only if its ring fits.
 
