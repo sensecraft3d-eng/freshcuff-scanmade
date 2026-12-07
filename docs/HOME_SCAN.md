@@ -54,7 +54,7 @@ project for the hand you will scan. On GitHub, open the file and click **Downloa
 
 | Hand | Bambu Studio project | Status |
 | --- | --- | --- |
-| Right | [`scan_board_right_P1S_two_colours.3mf`](../cad/scan_board/scan_board_right_P1S_two_colours.3mf) | Same parts as the board I printed and used for my scans, with the stock P1S profile. I have not sliced this project file itself yet: check the preview before you print |
+| Right | [`scan_board_right_P1S_two_colours.3mf`](../cad/scan_board/scan_board_right_P1S_two_colours.3mf) | Same parts as the board I printed and used for my scans, with the stock P1S profile. Sliced in Bambu Studio |
 | Left | [`scan_board_left_P1S_two_colours.3mf`](../cad/scan_board/scan_board_left_P1S_two_colours.3mf) | Made the same way and sliced in Bambu Studio, but not printed yet |
 
 Each project holds two objects: the board (white plate, cradle and blade, with the black markers and bar as a part of
@@ -67,7 +67,7 @@ it) and the loose thumb peg. It uses the stock Bambu Lab P1S profile and Generic
 Open it in Bambu Studio, choose your printer if it is not a P1S, map filament 1 to your white PLA and filament 2 to
 your black PLA, and slice. Before you print, look at layer 14 or 15 in the preview: the four markers, the bar and the
 dots must be black. For the board I printed, Bambu Studio estimated 3 h 22 min and 115 g, with 4 filament changes
-(with my own printer profile). The left project slices to 3 h 22 min and 115 g with the stock profile.
+(with my own printer profile). Both projects slice to 3 h 22 min and 115 g with the stock profile.
 
 On another printer, check in the preview that the board, any brim and the purge lines fit, clear of the excluded
 areas of your plate.

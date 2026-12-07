@@ -38,9 +38,9 @@ to black PLA, and slice. Each project has two objects, the board (with the black
 thumb peg, and together they take 236 x 222 mm of the plate before any brim; on a smaller plate, print the peg on its
 own and check that the board clears any excluded area of the plate. The projects use the stock Bambu Lab P1S printer
 profile and Generic PLA; choose your own printer in Bambu Studio if you have another one. The brim setting is Auto, as
-in the project of the board I printed. The left project slices to 3 h 22 min and 115 g. I have not sliced the right
-project file itself yet; it has the same parts as the right board I printed, for which Bambu Studio estimated
-3 h 22 min and 115 g with my own printer profile. The left board has not been printed yet.
+in the project of the board I printed. Both projects slice to 3 h 22 min and 115 g in Bambu Studio, with 4 filament
+changes; for the right board I printed, with my own printer profile, the estimate was the same. The left board has not
+been printed yet.
 
 What was used for the right board that has been printed and scanned:
 
