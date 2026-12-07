@@ -4,6 +4,8 @@ This is the step-by-step version of [PARTIAL_SCANS.md](PARTIAL_SCANS.md). It exp
 at home with a phone, a printed scan board and a caliper, and how to turn that scan into a custom cuff. The technical
 details and every check are in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 
+**Easier to read on the website:** [https://sensecraft3d-eng.github.io/freshcuff-scanmade/home-scan/](https://sensecraft3d-eng.github.io/freshcuff-scanmade/home-scan/), with the photos, the download buttons and the commands to copy.
+
 **Video guide (5 min 36 s):** the same steps on [YouTube](https://youtu.be/_7uAqSdcmOY).
 
 > **Before you start**
