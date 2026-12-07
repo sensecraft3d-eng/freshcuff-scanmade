@@ -151,7 +151,7 @@ the model, and choose the 4K texture.
 | `--width-mm` and `--thickness-mm` | Your caliper measurements from step 4 |
 | `--build` | Also make the cuff files, if every check passes |
 
-In my test a run took about 30 seconds.
+In my tests a run took 30 to 40 seconds.
 
 ## Step 9. Read the result
 
