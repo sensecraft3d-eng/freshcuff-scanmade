@@ -33,7 +33,7 @@ details and every check are in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 | White and black **PLA**, about 110 g and 6 g | |
 | The **sizing rings** from [MakerWorld](https://makerworld.com/en/models/3595433) | They tell you whether size 4 fits you |
 | A **caliper** | For the width and the thickness of the hand at the knuckles |
-| A **phone** with a photo-scan app that exports a **textured mesh** | I used the **Photo Scan** mode of **KIRI Engine** (free plan, with an account), exported as OBJ with a 4K texture. Other apps may work if they export OBJ with its texture image; I have not tried them |
+| A **phone** with **[KIRI Engine](https://www.kiriengine.app/)**, a free photo-scan app for Android and iOS | I used its **Photo Scan** mode on the free plan (you need an account), exported as OBJ with a 4K texture. Other apps may work if they export OBJ with its texture image; I have not tried them |
 | **A second person** to take the photos | Strongly recommended. My scan taken with one hand was refused, and the one taken by someone else passed |
 | A **computer** with Python | The phone-scan mode runs on the command line only for now. Python 3.8 or newer works; I ran these steps with Python 3.13, from [python.org](https://www.python.org/downloads/) |
 
