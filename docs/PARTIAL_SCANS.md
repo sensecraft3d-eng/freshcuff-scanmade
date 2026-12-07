@@ -98,7 +98,8 @@ before the hand is read. The cradle is the size-4 cuff: the board exists for siz
    A flat patch of a full hand scan is refused.
 2. **Scale.** With the board: from the four markers (see "The scan board"). With a ruler: the reference is found as a saturated patch at table level and grown to everything that differs from
    the table colour. Photogrammetry blurs the border of flat objects by a few millimetres, on length and width
-   alike, so the scale comes from **length minus width**. Two rectangles of the declared proportions that give
+   alike, so for a reference at least 3 times as long as it is wide the scale comes from **length minus width**;
+   for a shorter one it comes from its area. Two rectangles of the declared proportions that give
    different scales are refused as ambiguous. Without a reference the caliper width sets the scale; nothing then
    checks it, and no custom cuff file is released. A scale typed by hand is a value to check, not a check.
 3. **Hand.** Height field above the table. The outline is where the height falls to half of the height nearby.

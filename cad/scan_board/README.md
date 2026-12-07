@@ -46,7 +46,7 @@ What was used for the right board that has been printed and scanned:
 
 - Bambu Lab P1S, 0.4 mm nozzle, 0.20 mm layers, textured PEI plate.
 - PLA, white for the base and black for the inlay (two filaments from an AMS).
-- 5 top layers, no brim, no support, no prime tower (4 filament changes).
+- 5 top layers, brim setting Auto, no support, no prime tower (4 filament changes).
 - The slicer estimated about 3 h 20 min and 115 g.
 
 The left board has not been printed yet.

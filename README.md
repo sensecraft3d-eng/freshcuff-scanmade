@@ -94,7 +94,7 @@ python -m pip install numpy scipy shapely trimesh matplotlib networkx
 python fc_cli.py examples/Artec_Hand.ply --out out/artec --side auto --tape-cm 18.2 --build
 ```
 
-The CLI uses the same Python code as the web app and writes the same files: report, `.3mf` and `.stl`. Run `python fc_cli.py --help` for all options.
+The CLI uses the same Python code as the web app and writes the same files: report, `.3mf` and `.stl`. Run `python fc_cli.py --help` for all options. Step 8 of [docs/HOME_SCAN.md](docs/HOME_SCAN.md) shows how to install the libraries in a private Python environment (`.venv`), which is the safest way.
 
 ### 4. Phone scan of the back of the hand (command line)
 
@@ -203,6 +203,6 @@ To cite this project, use [CITATION.cff](CITATION.cff) (GitHub shows a "Cite thi
 
 The most useful thing you can do is try it and tell me what happened.
 
-- **Fit feedback:** [open a fit report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml). It is a short form: scanner, size, what you saw on a dry fit. Reports are public. The report holds your measurements and, under `scan`, the original name and a hash of your scan file; renaming the `.json` does not change that. Send only your description, or attach a copy of the report from which you have removed what you prefer to keep private. **Do not attach your scan** unless you really want to share it publicly.
+- **Fit feedback:** [open a fit report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml). It is a short form: scanner, size, what you saw on a dry fit. Reports are public. A written description is the best report. If you also attach a copy of the report (`.json`), edit the copy first: it holds your measurements, the original name of your scan file (`scan.file`) and a hash of the scan in two places (`scan.sha256` and `parameters.manifesto.scan_sha256`). Remove those fields, and any measurement you prefer to keep private; renaming the file does not remove them. **Do not attach your scan** unless you really want to share it publicly.
 - **Bugs:** [open a bug report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=bug.yml).
 - **Security problems:** see [SECURITY.md](SECURITY.md).

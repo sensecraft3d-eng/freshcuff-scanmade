@@ -8,7 +8,7 @@ body:
       value: |
         Thank you! Every report helps validate the custom cuffs. So far only custom cuffs from the scan board have been worn, on one hand, the designer's; nobody else has worn one yet.
 
-        **Privacy:** GitHub issues are public. Please **do not attach your hand scan** unless you really want to share it publicly. The app's report file (`.json`) is usually enough. The report holds your measurements and, under `scan`, the original name and a hash of your scan file; renaming the `.json` does not change that. Send only your description, or attach a copy of the report from which you have removed what you prefer to keep private.
+        **Privacy:** GitHub issues are public. Please **do not attach your hand scan** unless you really want to share it publicly. The app's report file (`.json`) is usually enough. Reports are public. A written description is the best report. If you also attach a copy of the report (`.json`), edit the copy first: it holds your measurements, the original name of your scan file (`scan.file`) and a hash of the scan in two places (`scan.sha256` and `parameters.manifesto.scan_sha256`). Remove those fields, and any measurement you prefer to keep private; renaming the file does not remove them.
         Reports where the app *refused* your scan are just as useful.
 
   - type: dropdown
@@ -152,7 +152,7 @@ body:
     id: report_json
     attributes:
       label: Report file (optional)
-      description: Optional. Drag the app's report `.json` into this box, or paste its contents. It holds your measurements and, under `scan`, the original name and a hash of your scan file; remove what you prefer to keep private first. Reports are public.
+      description: Optional. Drag the app's report `.json` into this box, or paste its contents. Edit a copy first - it holds your measurements, the original name of your scan file (`scan.file`) and a hash of the scan in two places (`scan.sha256` and `parameters.manifesto.scan_sha256`). Remove what you prefer to keep private. Reports are public.
 
   - type: textarea
     id: other

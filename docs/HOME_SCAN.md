@@ -33,9 +33,9 @@ details and every check are in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 | White and black **PLA**, about 110 g and 6 g | |
 | The **sizing rings** from [MakerWorld](https://makerworld.com/en/models/3595433) | They tell you whether size 4 fits you |
 | A **caliper** | For the width and the thickness of the hand at the knuckles |
-| A **phone** with **[KIRI Engine](https://www.kiriengine.app/)**, a free photo-scan app for Android and iOS | I used its **Photo Scan** mode on the free plan (you need an account), exported as OBJ with a 4K texture. Other apps may work if they export OBJ with its texture image; I have not tried them |
+| A **phone** with **[KIRI Engine](https://www.kiriengine.app/)**, a free photo-scan app for Android and iOS | Its **Photo Scan** mode is free, with a free account: up to 150 photos per scan. Steps 6 and 7 show how I use it. Other apps may work if they export OBJ with its texture image; I have not tried them |
 | **A second person** to take the photos | Strongly recommended. My scan taken with one hand was refused, and the one taken by someone else passed |
-| A **computer** with Python | The phone-scan mode runs on the command line only for now. Python 3.8 or newer works; I ran these steps with Python 3.13, from [python.org](https://www.python.org/downloads/) |
+| A **computer** with **Python 3.13** | The phone-scan mode runs on the command line only for now. I ran these steps with Python 3.13, from [python.org](https://www.python.org/downloads/) |
 
 **Privacy.** KIRI Engine processes your photos on its own servers: read its privacy terms before you scan. Once you
 have exported the model, FreshCuff ScanMade works only on your computer and uploads nothing.
@@ -67,7 +67,10 @@ your black PLA, and slice. Before you print, look at layer 14 or 15 in the previ
 dots must be black. For the board I printed, Bambu Studio estimated 3 h 22 min and 115 g, with 4 filament changes
 (with my own printer profile). The left project slices to 3 h 22 min and 115 g with the stock profile.
 
-Another slicer, or another printer? Use the STL files in [`cad/scan_board/`](../cad/scan_board/README.md): the base and
+On another printer, check in the preview that the board, any brim and the purge lines fit, clear of the excluded
+areas of your plate.
+
+Another slicer? Use the STL files in [`cad/scan_board/`](../cad/scan_board/README.md): the base and
 the inlay of one board share the same coordinates, so load both as two parts of one object and give each its colour.
 
 ## Step 3. Check the printed board
@@ -97,47 +100,64 @@ Write both down.
 - Look at the board from above. **All four corner markers, the black bar and both side tabs of the cradle must be in
   view.** A side tab hidden under the hand usually means the hand is lying on a wall of the cradle: seat it again.
 
-## Step 6. Take the photos
+## Step 6. Take the photos with KIRI Engine
 
-Your helper takes the photos in the photo-scan mode of the app. **Your hand must not move until the last photo.**
-
-In KIRI Engine, when you upload the photos for processing, **leave Auto Object Masking off**, so that the board stays in
-the model, and choose the 4K texture.
-
-- Go slowly round the hand twice: once low, about the height of the fingertips, and once high, looking down at the
-  board.
-- Keep the whole back of the hand, up to the wrist, the four markers, the bar and both side tabs in the photos.
-- My scans used about 150 photos, the most the free plan of KIRI Engine allowed.
+1. On the helper's phone, install **KIRI Engine** from the App Store or Google Play and create a free account.
+2. Start a new scan and choose **Photo Scan**.
+3. Your helper takes the photos. **Your hand must not move until the last photo.**
+   - Go slowly round the hand twice: once low, about the height of the fingertips, and once high, looking down at the
+     board.
+   - Take a photo every few centimetres, so that each photo overlaps the one before by about two thirds.
+   - Keep the whole back of the hand, up to the wrist, the four markers, the bar and both side tabs in the photos.
+   - My scans used about 150 photos, the most the free plan allows.
+4. Upload the photos for processing with these settings:
+   - **Auto Object Masking: off.** With masking on, the app keeps only the hand and cuts the board away, and the
+     program needs the board.
+   - Texture quality **4K**, model quality **High** (the defaults). Texture smoothing off.
+5. KIRI Engine processes the photos on its own servers. Wait until the model is ready; it takes a few minutes.
 
 ## Step 7. Check and export the scan
 
-1. Let the app process the photos at the highest quality it offers.
-2. **Look at the 3D model before you export it.** The board, the bar, the four markers and both side tabs of the
-   cradle must be there. If the app cut the model down to the hand (object masking, cropping), process the photos
-   again with masking off, or enlarge the crop: the program needs the board.
-3. Export the model as **OBJ with its texture**. You get a `.obj`, a `.mtl` and an image file (`.jpg` or `.png`). With
-   KIRI Engine I downloaded them as a ZIP from the KIRI website (Export, then Download).
-4. Unzip the files into one folder on your computer. Keep them together: the program reads the colours from the
-   texture image.
+1. **Open the model in KIRI Engine and look at it before you export it.** The board, the bar, the four markers and both
+   side tabs of the cradle must be there. If the board was cut away, upload the photos again with Auto Object Masking
+   off. If something is missing from the photos, scan again.
+2. Export the model in **OBJ** format. KIRI Engine prepares the files and gives you a download link; I opened the
+   model on the KIRI Engine website on my computer and downloaded it there as a ZIP.
+3. Unzip it into one folder on your computer. You get a `.obj`, a `.mtl` and an image file (`.jpg` or `.png`). Keep
+   them together: the program reads the colours from the texture image.
 
 ## Step 8. Run the program
 
 1. Download this repository: **Code → Download ZIP** at the top of the GitHub page, and unzip it.
-2. Open a terminal **in the unzipped folder**, the one that contains `fc_cli.py`. On Windows, open the folder in File
+2. Install **Python 3.13** from [python.org](https://www.python.org/downloads/) if you do not have it.
+3. Open a terminal **in the unzipped folder**, the one that contains `fc_cli.py`. On Windows, open the folder in File
    Explorer, type `cmd` in the address bar and press Enter. On macOS, right-click the folder and choose **New Terminal
    at Folder**.
-3. Check Python: type `py --version` on Windows, or `python3 --version` on macOS and Linux. It should say 3.8 or
-   newer. The commands below use `python3`; **on Windows, type `py` instead of `python3`**.
-4. Install the libraries once:
+4. The first time only, make a private Python environment for the program in that folder and install the libraries
+   into it.
+
+   macOS and Linux:
 
    ```bash
-   python3 -m pip install numpy scipy shapely trimesh matplotlib networkx
+   python3.13 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install numpy scipy shapely trimesh matplotlib networkx
    ```
 
-5. Run it with your own measurements, the path to your scan and **a new output folder for every attempt**:
+   Windows:
+
+   ```bat
+   py -3.13 -m venv .venv
+   .venv\Scripts\activate
+   python -m pip install numpy scipy shapely trimesh matplotlib networkx
+   ```
+
+   Next time, open the terminal in the same folder and run only the second line (`source .venv/bin/activate`, or
+   `.venv\Scripts\activate` on Windows). While the environment is active, the terminal shows `(.venv)`.
+5. Run the program with your own measurements, the path to your scan and **a new output folder for every attempt**:
 
    ```bash
-   python3 fc_cli.py "my scan/3DModel.obj" --out "out/attempt1" --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
+   python fc_cli.py "my scan/3DModel.obj" --out "out/attempt1" --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
    ```
 
 | Option | What to put |
@@ -167,7 +187,9 @@ The program prints every check and its result.
 Use only those paths. `cuff_ready` means that the cuff passed the manufacturing checks and the geometric check
 against the hand rebuilt from your scan. Comfort, grip and wet use are not measured. Open the 3MF in Bambu Studio,
 review it, and print it as explained in [Printing your cuff](../README.md#printing-your-cuff): PETG, as placed,
-without rotating it. Then do the first dry fit with someone to help, with the [User guide](USER_GUIDE.md) at hand.
+without rotating it. Check the printed cuff with the
+[checks before handing the cuff to the user](MAKER_GUIDE.md#5-checks-before-handing-the-cuff-to-the-user), then do
+the first dry fit with someone to help, with the [User guide](USER_GUIDE.md) at hand.
 
 **If `cuff_ready` does not appear, there is no custom cuff from this attempt.** The program says why. The reasons I
 have seen most:
@@ -184,12 +206,16 @@ Then either scan again, into a new output folder, or print your standard size fr
 ## Without the board
 
 If you cannot print the board in two colours, partial mode also works with **one** flat reference of a saturated
-colour and known size, such as a coloured plastic ruler or card. Lay it whole and flat next to the hand, on a matte,
-textured surface, without touching the hand. Give its length and width in mm with `--ref-mm` (replace `210 34.94` with
-the size of your reference), and leave out `--board` and `--hand-seated`:
+colour and known size, such as a coloured plastic ruler or card. A long, narrow reference works best: when it is at
+least three times as long as it is wide, the scale comes from its length minus its width, which cancels the blurred
+border of the photos. Lay it whole and flat next to the hand, on a matte, textured surface, without touching the hand.
+In steps 6 and 7, everything said about the board applies to the reference instead: **the whole hand, the whole
+reference and the table around them** must be in the photos and in the model, with Auto Object Masking off. Give its
+length and width in mm with `--ref-mm` (replace `210 34.94` with the size of your reference), and leave out `--board`
+and `--hand-seated`:
 
 ```bash
-python3 fc_cli.py "my scan/3DModel.obj" --out "out/ruler1" --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
+python fc_cli.py "my scan/3DModel.obj" --out "out/ruler1" --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
 ```
 
 This way is less reliable: of four real scans on a bare table, one gave a cuff file. See
@@ -199,7 +225,8 @@ This way is less reliable: of four real scans on a bare table, one gave a cuff f
 
 If you try this, I would like to know how it went. Please
 [open a fit report](https://github.com/sensecraft3d-eng/freshcuff-scanmade/issues/new?template=fit-feedback.yml).
-Reports are **public**. The `report.json` file holds your measurements and, under `scan`, the original name and a
-hash of your scan file; renaming the file does not change that. Send only your description, or attach a copy of the
-report from which you have removed what you prefer to keep private. **Do not attach the scan itself** unless you
-really want to share it publicly.
+Reports are **public**. The best report is a written description of what happened. If you also attach a copy of
+`report.json`, edit the copy first: it holds your measurements, the original name of your scan file (`scan.file`)
+and a hash of the scan in two places (`scan.sha256` and `parameters.manifesto.scan_sha256`). Remove those fields,
+and any measurement you prefer to keep private. Renaming the file does not remove them. **Do not attach the scan
+itself** unless you really want to share it publicly.
