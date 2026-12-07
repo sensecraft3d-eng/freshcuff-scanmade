@@ -34,6 +34,9 @@ Tape table, caliper width and the rebuilt shape each suggest a size. They are sh
 | Without the board: a flat **coloured** rectangle of known size next to the hand (`--ref-mm LENGTH WIDTH`): a plastic ruler, a card | The scan file has no scale |
 | Without the board, optional: a light-coloured block of known height (`--ref-height-mm`) | Second scale check |
 
+Run the commands on this page inside the private Python environment (`.venv`) described in step 8 of
+[HOME_SCAN.md](HOME_SCAN.md).
+
 ```
 python fc_cli.py scan.obj --out out/attempt1 --partial --ring-size 4 --width-mm 79 --thickness-mm 27.9 --ref-mm 210 34.94 --build
 ```

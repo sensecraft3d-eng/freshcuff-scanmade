@@ -37,8 +37,10 @@ details and every check are in [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 | **A second person** to take the photos | Strongly recommended. My scan taken with one hand was refused, and the one taken by someone else passed |
 | A **computer** with **Python 3.13** | The phone-scan mode runs on the command line only for now. I ran these steps with Python 3.13, from [python.org](https://www.python.org/downloads/) |
 
-**Privacy.** KIRI Engine processes your photos on its own servers: read its privacy terms before you scan. Once you
-have exported the model, FreshCuff ScanMade works only on your computer and uploads nothing.
+**Privacy.** KIRI Engine processes your photos on its own servers: read its
+[privacy policy](https://www.kiriengine.app/privacy-policy) before you scan, and keep the project private if the app
+offers a visibility setting. Once you have exported the model, FreshCuff ScanMade works only on your computer and
+uploads nothing.
 
 ## Step 1. Check your size with the rings
 
@@ -103,7 +105,8 @@ Write both down.
 ## Step 6. Take the photos with KIRI Engine
 
 1. On the helper's phone, install **KIRI Engine** from the App Store or Google Play and create a free account.
-2. Start a new scan and choose **Photo Scan**.
+2. Tap **+** and choose **Photo Scan**. You can take the photos in the app, or take them with the phone camera and
+   import them.
 3. Your helper takes the photos. **Your hand must not move until the last photo.**
    - Go slowly round the hand twice: once low, about the height of the fingertips, and once high, looking down at the
      board.
@@ -111,18 +114,20 @@ Write both down.
    - Keep the whole back of the hand, up to the wrist, the four markers, the bar and both side tabs in the photos.
    - My scans used about 150 photos, the most the free plan allows.
 4. Upload the photos for processing with these settings:
-   - **Auto Object Masking: off.** With masking on, the app keeps only the hand and cuts the board away, and the
+   - **Auto Object Masking: off.** With masking on, the app can keep only the hand and cut the board away, and the
      program needs the board.
-   - Texture quality **4K**, model quality **High** (the defaults). Texture smoothing off.
-5. KIRI Engine processes the photos on its own servers. Wait until the model is ready; it takes a few minutes.
+   - If the app shows these choices: texture **4K**, model quality **High**, and **Texture Smoothing** off.
+5. KIRI Engine processes the photos on its own servers. Wait until the model is ready. How long it takes depends on
+   the number of photos and on how busy the servers are.
 
 ## Step 7. Check and export the scan
 
 1. **Open the model in KIRI Engine and look at it before you export it.** The board, the bar, the four markers and both
    side tabs of the cradle must be there. If the board was cut away, upload the photos again with Auto Object Masking
    off. If something is missing from the photos, scan again.
-2. Export the model in **OBJ** format. KIRI Engine prepares the files and gives you a download link; I opened the
-   model on the KIRI Engine website on my computer and downloaded it there as a ZIP.
+2. Tap **Export** and choose the **OBJ** format. KIRI Engine prepares a ZIP and sends you a download link by email.
+   You can also open the project on the KIRI Engine website on your computer and download it there, which is what I
+   did.
 3. Unzip it into one folder on your computer. You get a `.obj`, a `.mtl` and an image file (`.jpg` or `.png`). Keep
    them together: the program reads the colours from the texture image.
 
@@ -209,8 +214,14 @@ If you cannot print the board in two colours, partial mode also works with **one
 colour and known size, such as a coloured plastic ruler or card. A long, narrow reference works best: when it is at
 least three times as long as it is wide, the scale comes from its length minus its width, which cancels the blurred
 border of the photos. Lay it whole and flat next to the hand, on a matte, textured surface, without touching the hand.
-In steps 6 and 7, everything said about the board applies to the reference instead: **the whole hand, the whole
-reference and the table around them** must be in the photos and in the model, with Auto Object Masking off. Give its
+Then:
+
+- skip steps 2 and 3 (no board to print);
+- in step 5, rest the hand on the table, relaxed, palm down, fingers together and thumb opened away from the index
+  finger, with the reference beside it;
+- in steps 6 and 7, everything said about the board applies to the reference instead: **the whole back of the hand,
+  the whole reference and the table around them** must be in the photos and in the model, with Auto Object Masking
+  off. Give its
 length and width in mm with `--ref-mm` (replace `210 34.94` with the size of your reference), and leave out `--board`
 and `--hand-seated`:
 

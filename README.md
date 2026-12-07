@@ -89,14 +89,18 @@ The launcher starts a small web server on your own computer (`127.0.0.1`) and op
 
 ### 3. Command line (for makers and developers)
 
+First make and activate a private Python environment (`.venv`) in the repository folder, as shown in step 8 of [docs/HOME_SCAN.md](docs/HOME_SCAN.md). Run the commands below inside it.
+
 ```bash
 python -m pip install numpy scipy shapely trimesh matplotlib networkx
 python fc_cli.py examples/Artec_Hand.ply --out out/artec --side auto --tape-cm 18.2 --build
 ```
 
-The CLI uses the same Python code as the web app and writes the same files: report, `.3mf` and `.stl`. Run `python fc_cli.py --help` for all options. Step 8 of [docs/HOME_SCAN.md](docs/HOME_SCAN.md) shows how to install the libraries in a private Python environment (`.venv`), which is the safest way.
+The CLI uses the same Python code as the web app and writes the same files: report, `.3mf` and `.stl`. Run `python fc_cli.py --help` for all options.
 
 ### 4. Phone scan of the back of the hand (command line)
+
+Inside the same `.venv`:
 
 ```bash
 python fc_cli.py scan.obj --out out/attempt1 --partial --board --hand-seated --ring-size 4 --width-mm 79 --thickness-mm 27.9 --build
