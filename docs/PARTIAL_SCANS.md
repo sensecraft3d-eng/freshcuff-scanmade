@@ -174,7 +174,7 @@ has no meaningful circumference.
 
 - **Opening width = the opening of the size you tried.** Side clearance cannot be measured without the palm, so
   nothing from the scan chooses the width.
-- **The scan shapes only the spring face** over the back of the hand, the part that was measured.
+- **The scanned back of the hand sets the shape of the spring face**, the part that was measured.
 - **On the board, only the spring moves.** Its face goes down to follow the back of the hand (up to 6 mm, fading out
   from 14 to 32 mm off the centre, resting 0.8 mm above the open hand as a target); the frame side of the slit and the
   outer shell stay as in the standard size, so the slit grows and the spring keeps room to rise when the hand closes.

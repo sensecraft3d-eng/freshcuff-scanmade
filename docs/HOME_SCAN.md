@@ -240,8 +240,8 @@ Two things differ from the board:
 - the spring face and the slot behind it move together, as for a full scan, so the frame above the slot gets thicker
   where the spring goes down; the outside of the cuff stays as in the standard size.
 
-If the program refuses the scan, scan again with the fingers together and the whole reference in view, into a new
-output folder. This way is less reliable: of four real scans on a bare table, one gave a cuff file. See
+If the program refuses the scan, scan again with the fingers together and the whole reference in view. Then run
+step 8 again with a new `--out` folder. This way is less reliable: of four real scans on a bare table, one gave a cuff file. See
 [PARTIAL_SCANS.md](PARTIAL_SCANS.md).
 
 ## Your scan and your feedback
