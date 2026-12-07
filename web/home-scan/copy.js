@@ -19,6 +19,6 @@ document.querySelectorAll('.code').forEach(function (box) {
       say('Could not copy. Select the commands and copy them yourself.');
     });
   });
-  box.appendChild(b);
+  box.insertBefore(b, pre);
 });
 })();

@@ -22,8 +22,9 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--dark);color:#fff;padding:10px 16px;border-radius:8px;z-index:50;font-weight:600}
 .skip:focus{top:12px}
+.skip:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px #111}
 :focus-visible{outline:3px solid #111;outline-offset:3px;border-radius:6px}
-.top :focus-visible,.copy:focus-visible{outline-color:#fff}
+.top :focus-visible{outline-color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 header.top{background:var(--dark);color:#fff}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
@@ -69,13 +70,13 @@ th{background:var(--surface-2);font-weight:650}
 .dl a strong{color:var(--accent);display:block}
 .dl a span{font-size:.9rem;color:var(--ink-3)}
 .code{position:relative;margin:10px 0}
-pre{background:#1e2124;color:#e8ecec;border-radius:10px;padding:16px;padding-right:86px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+pre{background:#1e2124;color:#e8ecec;border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
 pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
 :not(pre)>code{overflow-wrap:anywhere}
 .opts td:first-child code{white-space:nowrap;overflow-wrap:normal}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.copy{position:absolute;top:8px;right:8px;background:#3a3f43;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer}
+.copy{display:block;margin:0 0 6px auto;background:#3a3f43;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer}
 .copy:hover{background:#4b5357}
 .os{font-weight:650;margin:14px 0 4px}
 .ok{color:#1f6b3a;font-weight:700}
